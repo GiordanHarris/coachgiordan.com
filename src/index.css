@@ -141,6 +141,49 @@ a {
 
 .card-featured {
   border-color: var(--gold);
+  padding-top: 1.45rem;
+}
+
+.card-featured .badge {
+  margin-bottom: 0.9rem;
+}
+
+.card-credential {
+  border-color: var(--gold);
+  color: var(--white);
+}
+
+.card-credential .accordion-btn,
+.card-credential .credential-list,
+.card-credential .credential-list li {
+  color: var(--white);
+}
+
+.hero-name,
+.hero-promise {
+  color: var(--white);
+}
+
+.gold-line,
+.tagline,
+.brand-name {
+  color: var(--gold);
+}
+
+.brand-lockup {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.55rem;
+  width: 100%;
+}
+
+.brand-name {
+  margin: 0;
+  font-family: Inter, system-ui, sans-serif;
+  font-size: var(--size-body);
+  font-weight: 600;
+  letter-spacing: 0.01em;
 }
 
 .btn {
@@ -207,8 +250,9 @@ a {
 }
 
 .logo {
-  width: min(168px, 52vw);
+  width: min(280px, 78vw);
   height: auto;
+  aspect-ratio: 966 / 331;
 }
 
 .portrait {

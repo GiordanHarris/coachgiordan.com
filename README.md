@@ -38,11 +38,11 @@ npm run preview
 
 ## Staging defaults
 
-- GMP logo: `GMP_logo-one-colour_white_v0.2.svg` on Ink `#0B0D10`. Draft v0.2 pending final logo sign-off.
-- Palette: dark Ink background, `#14181D` cards, `#3A434D` borders, and GMP Gold `#C9A32C` reserved for primary CTAs and the featured Recruit Ready card border.
+- GMP logo: metallic gold wave mark at `public/gmp-metallic-logo.png` on Ink `#0B0D10`. Favicon stays the flat white one-colour SVG for 16px legibility.
+- Palette: dark Ink background, `#14181D` cards, `#3A434D` borders, and GMP Gold `#C9A32C` for the brand name, tagline, creed lines, credential box borders, primary CTAs, and the featured Recruit Ready card border. Giordan Harris and the coaching promise stay crisp white.
 - Portrait: approved headshot at `public/brand/giordan-headshot.jpg`
 - Pricing: locked product-page prices. The Main Hub stays price-free.
-- Case studies: 3 verified anonymized results, with no athlete names
+- Case studies: 3 recent athlete development cases, with no athlete names
 - Application: central intake Google Form
 
 ## Content rules

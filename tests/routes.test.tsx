@@ -19,8 +19,24 @@ describe('routes', () => {
     expect(screen.getByRole('heading', { name: 'GIORDAN HARRIS' })).toBeInTheDocument()
     expect(screen.getByRole('img', { name: 'Gold Medal Performance' })).toHaveAttribute(
       'src',
-      '/brand/GMP_logo-one-colour_white_v0.2.svg',
+      '/gmp-metallic-logo.png',
     )
+    expect(screen.getAllByText('Gold Medal Performance').length).toBeGreaterThan(0)
+    expect(
+      screen.getAllByText(
+        'Swim faster. Get stronger. Train smarter. Science-based, not science-bound. Proven swim and strength coaching.',
+      ).length,
+    ).toBeGreaterThan(0)
+    expect(
+      screen.getByText(
+        'For club, high school, and international athletes aspiring to swim in college.',
+      ),
+    ).toBeInTheDocument()
+    expect(
+      screen.getByText(
+        'Virtual swim coaching, strength & conditioning, or a combined program.',
+      ),
+    ).toBeInTheDocument()
     expect(screen.queryByText(/Development preview/i)).not.toBeInTheDocument()
     expect(screen.getByRole('img', { name: 'Giordan Harris' })).toHaveAttribute(
       'src',
@@ -56,7 +72,10 @@ describe('routes', () => {
     ).toBeInTheDocument()
     expect(screen.queryByText(/\$/)).not.toBeInTheDocument()
     expect(document.body.textContent).not.toMatch(/\$/)
-    expect(screen.getByText('Coach Giordan')).toBeInTheDocument()
+    expect(
+      screen.getByText('Science, research, and talk breakdowns'),
+    ).toBeInTheDocument()
+    expect(screen.queryByText('Coach Giordan', { exact: true })).not.toBeInTheDocument()
     expect(screen.queryByText(/daily/i)).not.toBeInTheDocument()
   })
 
@@ -70,6 +89,16 @@ describe('routes', () => {
     )
     expect(
       screen.getByText(siteConfig.about.experience),
+    ).toBeInTheDocument()
+    expect(screen.getByText(siteConfig.about.bio)).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'Coaching Highlights' })).toBeInTheDocument()
+    expect(
+      screen.getByRole('heading', { name: 'Recent Athlete Development Cases' }),
+    ).toBeInTheDocument()
+    expect(screen.queryByText(/verified, anonymized/i)).not.toBeInTheDocument()
+    expect(screen.getByText('Science-based, not science-bound')).toBeInTheDocument()
+    expect(
+      screen.getByText('Every yard and every rep should serve a purpose.'),
     ).toBeInTheDocument()
     expect(document.body.textContent).not.toMatch(/\$/)
 

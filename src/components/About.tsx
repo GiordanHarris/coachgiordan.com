@@ -33,7 +33,7 @@ export function About({ expandAll = false }: AboutProps) {
     >
       <section>
         <p className="size-body">{about.experience}</p>
-        <p className="size-body muted" style={{ marginTop: '0.85rem' }}>
+        <p className="size-body" style={{ marginTop: '0.85rem' }}>
           {about.bio}
         </p>
       </section>
@@ -64,7 +64,7 @@ export function About({ expandAll = false }: AboutProps) {
           {about.athleteGroups.map((group) => {
             const open = Boolean(openGroups[group.id])
             return (
-              <article className="card" key={group.id}>
+              <article className="card card-credential" key={group.id}>
                 <button
                   type="button"
                   className="accordion-btn"
@@ -78,7 +78,7 @@ export function About({ expandAll = false }: AboutProps) {
                 {open ? (
                   <ul
                     id={`athlete-group-${group.id}`}
-                    className="size-body muted"
+                    className="size-body credential-list"
                     style={{ margin: '0.85rem 0 0', paddingLeft: '1.1rem' }}
                   >
                     {group.items.map((item) => (
@@ -96,10 +96,15 @@ export function About({ expandAll = false }: AboutProps) {
 
       <section>
         <h2 className="display size-heading">{about.caseStudiesTitle}</h2>
-        <p className="size-body muted" style={{ margin: '0.75rem 0 0.9rem' }}>
-          {about.caseStudiesIntro}
-        </p>
-        <div className="section-stack" style={{ gap: '0.75rem' }}>
+        {about.caseStudiesIntro ? (
+          <p className="size-body muted" style={{ margin: '0.75rem 0 0.9rem' }}>
+            {about.caseStudiesIntro}
+          </p>
+        ) : null}
+        <div
+          className="section-stack"
+          style={{ gap: '0.75rem', marginTop: about.caseStudiesIntro ? 0 : '0.9rem' }}
+        >
           {about.caseStudies.map((study) => (
             <article className="card" key={study.id}>
               <p className="display size-heading">{study.event}</p>
@@ -119,7 +124,7 @@ export function About({ expandAll = false }: AboutProps) {
 
       <section className="card">
         <h2 className="display size-heading">{about.philosophyTitle}</h2>
-        <p className="display size-heading" style={{ marginTop: '0.85rem' }}>
+        <p className="display size-heading gold-line" style={{ marginTop: '0.85rem' }}>
           {about.philosophyAnchor}
         </p>
         {about.philosophyBody.map((paragraph) => (
@@ -127,7 +132,7 @@ export function About({ expandAll = false }: AboutProps) {
             {paragraph}
           </p>
         ))}
-        <p className="display size-heading" style={{ marginTop: '1rem' }}>
+        <p className="display size-heading gold-line" style={{ marginTop: '1rem' }}>
           {about.trainingAnchor}
         </p>
         {about.trainingLines.map((line) => (
