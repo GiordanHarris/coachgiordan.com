@@ -37,6 +37,13 @@ const pages = [
       'How Gold Medal Performance collects, uses, and protects inquiry and application information.',
     url: 'https://gmpswim.com/privacy/',
   },
+  {
+    dir: 'apply',
+    title: 'Apply | Gold Medal Performance',
+    description:
+      'Submit a Gold Medal Performance intake application for Recruit Ready, 1:1 Coaching, or Video Analysis.',
+    url: 'https://gmpswim.com/apply/',
+  },
 ]
 
 function replaceTag(html, pattern, replacement) {

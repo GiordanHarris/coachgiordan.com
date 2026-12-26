@@ -36,6 +36,7 @@ npm run preview
 - `/coaching/` Individualized 1:1 Coaching product page
 - `/video-analysis/` Standalone Video Analysis page
 - `/privacy/` Privacy Notice
+- `/apply/` Native intake form
 
 ## Staging defaults
 
@@ -44,7 +45,7 @@ npm run preview
 - Portrait: approved headshot at `public/brand/giordan-headshot.jpg`
 - Pricing: locked product-page prices. The Main Hub stays price-free.
 - Case studies: 3 recent athlete development cases, with no athlete names
-- Application: central intake Google Form
+- Application: native intake form at `/apply/`
 
 ## Content rules
 

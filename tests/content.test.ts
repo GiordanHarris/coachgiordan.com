@@ -106,9 +106,18 @@ describe('content rules', () => {
   })
 
   it('preserves locked destinations and brand assets', () => {
-    expect(siteConfig.links.application).toBe(
-      'https://docs.google.com/forms/d/e/1FAIpQLSeU37GWRWIA9LRP9BwnKp15gx3EBmLvEoxobJyiBmxEWYvSmQ/viewform',
+    expect(siteConfig.links.application).toBe('/apply/')
+    expect(siteConfig.links.applyRecruitReady).toBe('/apply/?offer=recruit-ready')
+    expect(siteConfig.links.applyCoachingSwim).toBe('/apply/?offer=coaching-swim')
+    expect(siteConfig.links.applyCoachingStrength).toBe(
+      '/apply/?offer=coaching-strength',
     )
+    expect(siteConfig.links.applyCoachingCombined).toBe(
+      '/apply/?offer=coaching-combined',
+    )
+    expect(siteConfig.links.applyVideoBeta).toBe('/apply/?offer=video-beta')
+    expect(siteConfig.links.applyVideoSwim).toBe('/apply/?offer=video-swim')
+    expect(siteConfig.links.applyVideoLifting).toBe('/apply/?offer=video-lifting')
     expect(siteConfig.links.substack).toBe('https://coachgiordan.substack.com/')
     expect(siteConfig.links.substackSubscribe).toBe(
       'https://coachgiordan.substack.com/subscribe',
@@ -149,6 +158,7 @@ describe('content rules', () => {
       'https://gmpswim.com/coaching/',
       'https://gmpswim.com/video-analysis/',
       'https://gmpswim.com/privacy/',
+      'https://gmpswim.com/apply/',
     ]) {
       expect(sitemap).toContain(url)
     }
@@ -211,6 +221,20 @@ describe('content rules', () => {
     )
     expect(siteConfig.products.recruitReady.guardrailsTitle).toBe('Important limits')
     expect(JSON.stringify(siteConfig)).not.toContain('/terms')
+  })
+
+  it('keeps zero old Google Form URLs and zero em dashes in src and public', () => {
+    for (const dir of ['src', 'public']) {
+      for (const file of collectFiles(dir)) {
+        const ext = file.slice(file.lastIndexOf('.'))
+        if (SKIP_EXT.has(ext)) {
+          continue
+        }
+        const text = readFileSync(file, 'utf8')
+        expect(text, file).not.toContain('docs.google.com/forms')
+        expect(text, file).not.toMatch(/\u2014/)
+      }
+    }
   })
 
   it('uses the confirmed award title, 201 record-breaking scope, and verified case studies', () => {
