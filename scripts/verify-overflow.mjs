@@ -11,6 +11,7 @@ const VIEWS = [
   { name: 'coaching', path: '/coaching/' },
   { name: 'video-analysis', path: '/video-analysis/' },
   { name: 'privacy', path: '/privacy/' },
+  { name: 'apply', path: '/apply/?offer=recruit-ready' },
 ]
 
 const browser = await chromium.launch({

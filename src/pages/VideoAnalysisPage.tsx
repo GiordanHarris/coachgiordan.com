@@ -40,6 +40,11 @@ export function VideoAnalysisPage() {
           <p className="size-body muted" style={{ marginTop: '0.4rem' }}>
             {offer.founding.window}
           </p>
+          <p style={{ marginTop: '0.85rem' }}>
+            <Link className="btn btn-primary" to={offer.foundingApplyHref}>
+              {offer.foundingApplyLabel}
+            </Link>
+          </p>
         </section>
 
         <section className="card">
@@ -50,6 +55,11 @@ export function VideoAnalysisPage() {
                 <p className="size-body">{item.name}</p>
                 <p className="display size-heading" style={{ marginTop: '0.35rem' }}>
                   {item.price}
+                </p>
+                <p style={{ marginTop: '0.75rem' }}>
+                  <Link className="btn btn-primary" to={item.applyHref}>
+                    {item.applyLabel}
+                  </Link>
                 </p>
               </article>
             ))}
@@ -70,16 +80,18 @@ export function VideoAnalysisPage() {
         <section className="card">
           <h2 className="display size-heading">Request</h2>
           <p className="size-body muted" style={{ margin: '0.65rem 0 0.9rem' }}>
-            Requests use the central intake form.
+            Requests use the central intake form. Choose the video analysis offer that matches the clip.
           </p>
-          <a
-            className="btn btn-primary"
-            href={siteConfig.links.application}
-            target="_blank"
-            rel="noreferrer"
-          >
-            {siteConfig.products.requestVideoAnalysis}
-          </a>
+          <div className="return-row">
+            <Link className="btn btn-primary" to={offer.foundingApplyHref}>
+              {offer.foundingApplyLabel}
+            </Link>
+            {offer.regular.map((item) => (
+              <Link className="btn btn-primary" key={item.name} to={item.applyHref}>
+                {item.applyLabel}
+              </Link>
+            ))}
+          </div>
         </section>
 
         <nav className="return-row" aria-label="Return links">

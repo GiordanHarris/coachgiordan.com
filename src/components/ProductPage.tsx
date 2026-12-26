@@ -11,30 +11,47 @@ type ProductPageProps = {
   kind: ProductKind
 }
 
-function ApplyCard({ label }: { label: string }) {
+function ApplyCard({
+  label,
+  href,
+}: {
+  label: string
+  href: string
+}) {
   return (
     <section className="card">
       <h2 className="display size-heading">Apply</h2>
       <p className="size-body muted" style={{ margin: '0.65rem 0 0.9rem' }}>
         Applications use the central intake form.
       </p>
-      <a
-        className="btn btn-primary"
-        href={siteConfig.links.application}
-        target="_blank"
-        rel="noreferrer"
-      >
+      <Link className="btn btn-primary" to={href}>
         {label}
-      </a>
+      </Link>
+    </section>
+  )
+}
+
+function CoachingApplyCard() {
+  return (
+    <section className="card">
+      <h2 className="display size-heading">Apply</h2>
+      <p className="size-body muted" style={{ margin: '0.65rem 0 0.9rem' }}>
+        Applications use the central intake form. Choose the 1:1 pathway that matches the athlete.
+      </p>
+      <div className="return-row">
+        {siteConfig.products.coaching.pathways.map((pathway) => (
+          <Link className="btn btn-primary" key={pathway.name} to={pathway.applyHref}>
+            {pathway.applyLabel}
+          </Link>
+        ))}
+      </div>
     </section>
   )
 }
 
 export function ProductPage({ kind }: ProductPageProps) {
   const isRecruitReady = kind === 'recruitReady'
-  const applyLabel = isRecruitReady
-    ? siteConfig.products.applyRecruitReady
-    : siteConfig.products.applyCoaching
+  const applyLabel = siteConfig.products.applyRecruitReady
   const siblingHref = isRecruitReady ? '/coaching/' : '/recruit-ready/'
   const siblingLabel = isRecruitReady
     ? siteConfig.products.siblingCoaching
@@ -111,7 +128,11 @@ export function ProductPage({ kind }: ProductPageProps) {
 
         {isRecruitReady ? <RecruitReadyPricing /> : <CoachingPricing />}
 
-        <ApplyCard label={applyLabel} />
+        {isRecruitReady ? (
+          <ApplyCard label={applyLabel} href={siteConfig.links.applyRecruitReady} />
+        ) : (
+          <CoachingApplyCard />
+        )}
 
         {isRecruitReady ? <RecruitReadyDetails /> : <CoachingDetails />}
 
@@ -159,7 +180,11 @@ export function ProductPage({ kind }: ProductPageProps) {
           </div>
         </section>
 
-        <ApplyCard label={applyLabel} />
+        {isRecruitReady ? (
+          <ApplyCard label={applyLabel} href={siteConfig.links.applyRecruitReady} />
+        ) : (
+          <CoachingApplyCard />
+        )}
 
         <nav className="return-row" aria-label="Return links">
           <Link className="btn btn-secondary" to="/">
@@ -264,6 +289,11 @@ function CoachingPricing() {
             </p>
             <p className="size-body muted" style={{ marginTop: '0.3rem' }}>
               {pathway.detail}
+            </p>
+            <p style={{ marginTop: '0.75rem' }}>
+              <Link className="btn btn-primary" to={pathway.applyHref}>
+                {pathway.applyLabel}
+              </Link>
             </p>
           </article>
         ))}

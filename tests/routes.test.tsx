@@ -210,7 +210,7 @@ describe('routes', () => {
     expect(screen.getAllByRole('link', { name: 'Apply for Recruit Ready' })).toHaveLength(2)
     expect(screen.getAllByRole('link', { name: 'Apply for Recruit Ready' })[0]).toHaveAttribute(
       'href',
-      siteConfig.links.application,
+      siteConfig.links.applyRecruitReady,
     )
     expect(screen.getAllByRole('link', { name: 'Back to Hub' })[0]).toHaveAttribute(
       'href',
@@ -246,10 +246,18 @@ describe('routes', () => {
       screen.getByRole('heading', { name: 'Recent Athlete Development Cases' }),
     ).toBeInTheDocument()
     expect(screen.queryByText('Pricing to be confirmed')).not.toBeInTheDocument()
-    expect(screen.getAllByRole('link', { name: 'Apply for 1:1 Coaching' })).toHaveLength(2)
-    expect(screen.getAllByRole('link', { name: 'Apply for 1:1 Coaching' })[0]).toHaveAttribute(
+    expect(screen.getAllByRole('link', { name: 'Apply for Swim 1:1' }).length).toBeGreaterThan(0)
+    expect(screen.getAllByRole('link', { name: 'Apply for Swim 1:1' })[0]).toHaveAttribute(
       'href',
-      siteConfig.links.application,
+      siteConfig.links.applyCoachingSwim,
+    )
+    expect(screen.getAllByRole('link', { name: 'Apply for Strength 1:1' })[0]).toHaveAttribute(
+      'href',
+      siteConfig.links.applyCoachingStrength,
+    )
+    expect(screen.getAllByRole('link', { name: 'Apply for Combined 1:1' })[0]).toHaveAttribute(
+      'href',
+      siteConfig.links.applyCoachingCombined,
     )
     expect(screen.getByRole('link', { name: 'Recruit Ready' })).toHaveAttribute(
       'href',
@@ -275,9 +283,17 @@ describe('routes', () => {
         '100% of the $50 Founding Beta clip fee is credited toward Recruit Ready if you enroll within 14 days.',
       ),
     ).toBeInTheDocument()
-    expect(screen.getByRole('link', { name: 'Request Video Analysis' })).toHaveAttribute(
+    expect(screen.getAllByRole('link', { name: 'Request Founding Beta' })[0]).toHaveAttribute(
       'href',
-      siteConfig.links.application,
+      siteConfig.links.applyVideoBeta,
+    )
+    expect(screen.getAllByRole('link', { name: 'Request Swim / Race Analysis' })[0]).toHaveAttribute(
+      'href',
+      siteConfig.links.applyVideoSwim,
+    )
+    expect(screen.getAllByRole('link', { name: 'Request Lifting Analysis' })[0]).toHaveAttribute(
+      'href',
+      siteConfig.links.applyVideoLifting,
     )
     expect(screen.getAllByRole('link', { name: 'Back to Hub' })[0]).toHaveAttribute('href', '/')
     expect(screen.getByRole('link', { name: 'About Me' })).toHaveAttribute(
@@ -300,6 +316,11 @@ describe('routes', () => {
       screen.getByRole('heading', { name: 'Athletes Under 18 / Parent & Guardian Consent' }),
     ).toBeInTheDocument()
     expect(screen.getByText(/never sold to third parties/)).toBeInTheDocument()
+    expect(screen.getAllByText(/native intake form on gmpswim.com/).length).toBeGreaterThan(0)
+    expect(screen.queryByText(/Google Form/)).not.toBeInTheDocument()
+    expect(screen.getByText(/Athletes under 18 should have a parent or legal guardian/)).toBeInTheDocument()
+    expect(screen.getAllByText(/Gold Medal Performance/).length).toBeGreaterThan(0)
+    expect(screen.getAllByRole('link', { name: 'coachgiordan@gmail.com' }).length).toBeGreaterThan(0)
     expect(screen.getAllByRole('link', { name: 'Privacy' })[0]).toHaveAttribute(
       'href',
       '/privacy/',

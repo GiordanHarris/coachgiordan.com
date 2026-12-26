@@ -63,6 +63,9 @@ export const siteConfig = {
     privacyTitle: 'Privacy Notice | Gold Medal Performance',
     privacyDescription:
       'How Gold Medal Performance collects, uses, and protects inquiry and application information.',
+    applyTitle: 'Apply | Gold Medal Performance',
+    applyDescription:
+      'Submit a Gold Medal Performance intake application for Recruit Ready, 1:1 Coaching, or Video Analysis.',
     notFoundTitle: 'Page not found | Gold Medal Performance',
     notFoundDescription: 'The page you requested could not be found.',
     ogImage: 'https://gmpswim.com/og-image.png',
@@ -78,8 +81,14 @@ export const siteConfig = {
     about: 'About Me',
   },
   links: {
-    application:
-      'https://docs.google.com/forms/d/e/1FAIpQLSeU37GWRWIA9LRP9BwnKp15gx3EBmLvEoxobJyiBmxEWYvSmQ/viewform',
+    application: '/apply/',
+    applyRecruitReady: '/apply/?offer=recruit-ready',
+    applyCoachingSwim: '/apply/?offer=coaching-swim',
+    applyCoachingStrength: '/apply/?offer=coaching-strength',
+    applyCoachingCombined: '/apply/?offer=coaching-combined',
+    applyVideoBeta: '/apply/?offer=video-beta',
+    applyVideoSwim: '/apply/?offer=video-swim',
+    applyVideoLifting: '/apply/?offer=video-lifting',
     substack: 'https://coachgiordan.substack.com/',
     substackSubscribe: 'https://coachgiordan.substack.com/subscribe',
     youtube: 'https://www.youtube.com/@coachgiordan',
@@ -389,16 +398,22 @@ export const siteConfig = {
           name: 'Swim Only 1:1',
           price: '$225/month',
           detail: 'Personalized virtual swim coaching built around the athlete.',
+          applyHref: '/apply/?offer=coaching-swim',
+          applyLabel: 'Apply for Swim 1:1',
         },
         {
           name: 'Strength & Conditioning Only 1:1',
           price: '$225/month',
           detail: 'Swim-specific strength and conditioning built around the athlete.',
+          applyHref: '/apply/?offer=coaching-strength',
+          applyLabel: 'Apply for Strength 1:1',
         },
         {
           name: 'Combined 1:1 (Swim + S&C)',
           price: '$300/month',
           detail: 'An integrated approach combining swim coaching with strength and conditioning.',
+          applyHref: '/apply/?offer=coaching-combined',
+          applyLabel: 'Apply for Combined 1:1',
         },
       ],
       includedTitle: 'Included across pathways',
@@ -447,9 +462,21 @@ export const siteConfig = {
       },
       regularTitle: 'Regular Pricing',
       regular: [
-        { name: 'Swim/race analysis', price: '$95' },
-        { name: 'Lifting/strength technique analysis', price: '$75' },
+        {
+          name: 'Swim/race analysis',
+          price: '$95',
+          applyHref: '/apply/?offer=video-swim',
+          applyLabel: 'Request Swim / Race Analysis',
+        },
+        {
+          name: 'Lifting/strength technique analysis',
+          price: '$75',
+          applyHref: '/apply/?offer=video-lifting',
+          applyLabel: 'Request Lifting Analysis',
+        },
       ],
+      foundingApplyHref: '/apply/?offer=video-beta',
+      foundingApplyLabel: 'Request Founding Beta',
       includesTitle: 'What you get',
       includes: [
         '1 video clip under 2 minutes.',
@@ -473,7 +500,7 @@ export const siteConfig = {
     sections: [
       {
         title: 'What we collect',
-        body: 'When an athlete or parent submits an inquiry or coaching application through the Google Form, or emails coachgiordan@gmail.com, we may receive a name, contact details, swimming and training goals, and any video clips shared voluntarily.',
+        body: 'When an athlete or parent submits an inquiry or coaching application through the native intake form on gmpswim.com, or emails coachgiordan@gmail.com, we may receive a name, contact details, swimming and training goals, and any video clips shared voluntarily.',
       },
       {
         title: 'How we use it',
@@ -484,14 +511,24 @@ export const siteConfig = {
         body: 'Athletes under 18 should have a parent or legal guardian review and submit inquiries and applications, and approve coaching communication.',
       },
       {
-        title: 'Google Forms and Substack',
-        body: "Inquiries may be submitted through Google Forms, which is subject to Google's privacy policy. Newsletter sign-ups through Substack are subject to Substack's privacy policy.",
+        title: 'Intake form and Substack',
+        body: 'Inquiries are submitted through the native intake form on gmpswim.com and received by Gold Medal Performance. Newsletter sign-ups through Substack are subject to Substack\'s privacy policy.',
       },
       {
         title: 'Privacy questions and requests',
         body: 'For privacy questions, or to ask that submitted information be updated or deleted, email coachgiordan@gmail.com.',
       },
     ],
+  },
+  apply: {
+    title: 'APPLY',
+    intro:
+      'Submit this intake form to apply for Recruit Ready, Individualized 1:1 Coaching, or Standalone Video Analysis. Filling this out is free and does not commit you to anything.',
+    submit: 'Submit Application',
+    successTitle: 'Application received',
+    successBody:
+      'Application received. Coach Giordan will follow up within 24 to 48 hours.',
+    successCta: 'Back to Home',
   },
   futureProducts: {
     enabled: false,

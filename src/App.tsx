@@ -1,4 +1,5 @@
 import { Route, Routes } from 'react-router-dom'
+import { ApplyPage } from './pages/ApplyPage'
 import { CoachingPage } from './pages/CoachingPage'
 import { HubPage } from './pages/HubPage'
 import { NotFoundPage } from './pages/NotFoundPage'
@@ -18,6 +19,8 @@ export default function App() {
       <Route path="/video-analysis/" element={<VideoAnalysisPage />} />
       <Route path="/privacy" element={<PrivacyPage />} />
       <Route path="/privacy/" element={<PrivacyPage />} />
+      <Route path="/apply" element={<ApplyPage />} />
+      <Route path="/apply/" element={<ApplyPage />} />
       <Route path="*" element={<NotFoundPage />} />
     </Routes>
   )
