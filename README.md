@@ -1,12 +1,12 @@
 # Gold Medal Performance website
 
-Production source for the Gold Medal Performance hub and product pages at `https://coachgiordan.com`.
+Production source for the Gold Medal Performance hub and product pages at `https://gmpswim.com`.
 
 This project is a separate build from the live coach-links site at `https://coach-links.apps.grok.bot`.
 
 ## Status
 
-- GitHub Pages production target: `https://coachgiordan.com`
+- GitHub Pages production target: `https://gmpswim.com`
 - Custom domain file: `public/CNAME`
 - Deploy workflow: `.github/workflows/deploy-pages.yml`
 
