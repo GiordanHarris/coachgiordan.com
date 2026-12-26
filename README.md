@@ -31,10 +31,11 @@ npm run preview
 ## Routes
 
 - `/` Hub with Offerings and About Me tabs
-- `/?tab=about` About Me deep link
-- `/recruit-ready` Recruit Ready product page
-- `/coaching` Individualized 1:1 Coaching product page
-- `/video-analysis` Standalone Video Analysis page
+- `/?tab=about` and `/#about` About Me deep links
+- `/recruit-ready/` Recruit Ready product page
+- `/coaching/` Individualized 1:1 Coaching product page
+- `/video-analysis/` Standalone Video Analysis page
+- `/privacy/` Privacy Notice
 
 ## Staging defaults
 

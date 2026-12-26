@@ -23,7 +23,7 @@ export function Offerings() {
           text={offerings.recruitReady.title}
           className="size-heading"
         />
-        <p className="size-body muted" style={{ margin: '0.75rem 0 1rem' }}>
+        <p className="size-body muted featured-copy">
           {offerings.recruitReady.description}
         </p>
         <Link className="btn btn-primary" to={offerings.recruitReady.href}>

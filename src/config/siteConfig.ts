@@ -27,26 +27,6 @@ export type FaqItem = {
 }
 
 export const siteConfig = {
-  staging: {
-    banner: 'Development preview. Not published. Pending owner approval.',
-    logoNote:
-      'GMP logo is the metallic gold wave mark on Ink. File: gmp-metallic-logo.png.',
-    photoNote: 'Approved coaching portrait is in use in the Hub header.',
-    typographyNote: 'Working type: Oswald Bold and Inter, pending GMP typography sign-off.',
-    accentNote: 'Primary CTA uses locked GMP Gold #C9A32C with Ink text.',
-    pricingNote:
-      'Pricing and offer structures are locked for this unpublished preview. The Main Hub stays price-free.',
-    philosophyNote:
-      'How I Coach uses the approved master handoff philosophy. The Dec 24 live wording is flagged for owner confirmation.',
-    awardNote:
-      'Award title confirmed as Sun Conference Coach of the Year.',
-    recordNote:
-      'Owner confirmed 201 record-breaking performances across D1, D2, NAIA, and NJCAA, including 3 pool records.',
-    schoolNote:
-      'School and club names stay off customer-facing copy except Team Marshall Islands, per the Dec 24 guardrail.',
-    formNote:
-      'All Apply and Request CTAs use the central intake Google Form.',
-  },
   brand: {
     name: 'Gold Medal Performance',
     shortName: 'GMP',
@@ -80,6 +60,13 @@ export const siteConfig = {
     videoAnalysisTitle: 'Standalone Video Analysis | Gold Medal Performance',
     videoAnalysisDescription:
       'Single-clip swim or lifting technique breakdown with 72-hour turnaround.',
+    privacyTitle: 'Privacy Notice | Gold Medal Performance',
+    privacyDescription:
+      'How Gold Medal Performance collects, uses, and protects inquiry and application information.',
+    notFoundTitle: 'Page not found | Gold Medal Performance',
+    notFoundDescription: 'The page you requested could not be found.',
+    ogImage: 'https://gmpswim.com/og-image.png',
+    siteUrl: 'https://gmpswim.com',
   },
   credibility: [
     { value: '2x', label: 'Olympian' },
@@ -94,9 +81,12 @@ export const siteConfig = {
     application:
       'https://docs.google.com/forms/d/e/1FAIpQLSeU37GWRWIA9LRP9BwnKp15gx3EBmLvEoxobJyiBmxEWYvSmQ/viewform',
     substack: 'https://coachgiordan.substack.com/',
+    substackSubscribe: 'https://coachgiordan.substack.com/subscribe',
     youtube: 'https://www.youtube.com/@coachgiordan',
     instagramScg: 'https://www.instagram.com/swimcoachgiordan/',
     instagramGmp: 'https://www.instagram.com/goldmedalperformance/',
+    email: 'coachgiordan@gmail.com',
+    privacy: '/privacy/',
   },
   handles: {
     youtube: '@coachgiordan',
@@ -110,7 +100,7 @@ export const siteConfig = {
       description:
         'For club, high school, and international athletes aspiring to swim in college.',
       cta: 'Explore Recruit Ready',
-      href: '/recruit-ready',
+      href: '/recruit-ready/',
     },
     oneToOne: {
       title: 'INDIVIDUALIZED 1:1 COACHING',
@@ -118,14 +108,14 @@ export const siteConfig = {
         'Virtual swim coaching, strength & conditioning, or a combined program.',
       tags: ['Swim', 'Strength', 'Combined'],
       cta: 'Explore 1:1 Coaching',
-      href: '/coaching',
+      href: '/coaching/',
     },
     videoAnalysis: {
       title: 'STANDALONE VIDEO ANALYSIS',
       description:
         'Single-clip swim or lifting technique breakdown with 72-hour turnaround',
       cta: 'Explore Video Analysis',
-      href: '/video-analysis',
+      href: '/video-analysis/',
     },
     resourcesTitle: 'Free Resources',
     resources: [
@@ -133,9 +123,9 @@ export const siteConfig = {
         id: 'substack',
         title: 'Science, research, and talk breakdowns',
         description:
-          'Evidence-based swimming research, training physiology, strength development and practical coaching insights.',
-        cta: 'Read Coach Giordan',
-        url: 'https://coachgiordan.substack.com/',
+          'Free newsletter with evidence-based swimming research, training physiology, strength development and practical coaching insights.',
+        cta: 'Subscribe Free on Substack',
+        url: 'https://coachgiordan.substack.com/subscribe',
       },
       {
         id: 'youtube',
@@ -256,9 +246,9 @@ export const siteConfig = {
         id: '100-breaststroke-male',
         event: '100 Breaststroke (Male)',
         start: '57.82',
-        end: '54.17',
+        end: '54.03',
         timeframe: '3 seasons',
-        drop: '3.65-second drop',
+        drop: '3.79-second drop',
       },
     ] satisfies CaseStudy[],
     philosophyTitle: 'How I Coach',
@@ -308,7 +298,7 @@ export const siteConfig = {
       audience:
         'For club, high school, and international athletes aspiring to swim in college.',
       purpose:
-        'One locked 6-month offer: individualized swim and strength coaching with college recruiting mentorship.',
+        '6-month offer: individualized swim and strength coaching with college recruiting mentorship.',
       whoFor: [
         'Club and high school swimmers preparing for collegiate competition.',
         'Swimmers preparing for higher-level or international competition.',
@@ -332,7 +322,7 @@ export const siteConfig = {
         upfront: '$2,400 upfront',
         monthly: '$450/month for 6 months',
       },
-      deliverablesTitle: 'Locked deliverables (6 months)',
+      deliverablesTitle: 'What is included (6 months)',
       deliverables: [
         'Swim-specific dryland and strength programming',
         'Mobility and recovery protocols',
@@ -347,14 +337,14 @@ export const siteConfig = {
         'Friday check-in with Sunday adjustments.',
         '24-hour weekday and 48-hour weekend replies in one dedicated channel.',
       ],
-      guardrailsTitle: 'Required guardrails',
+      guardrailsTitle: 'Important limits',
       guardrails: [
         'Recruit Ready prepares a swimmer for college recruiting. It does not promise a roster spot or a scholarship.',
         'Parent or guardian must join the introductory call if the swimmer is under 18.',
         'Recruit Ready is explicitly not a recruiting agency.',
       ],
       results:
-        'Recent athlete development cases are listed below and on the About Me tab. No testimonials are published in this preview.',
+        'Recent athlete development cases are listed below and on the About Me tab.',
       faqs: [
         {
           question: 'Does Recruit Ready guarantee that I will be recruited?',
@@ -422,7 +412,7 @@ export const siteConfig = {
       exclusion:
         'Does not include college recruiting mentorship. Recruit Ready covers recruiting mentorship.',
       results:
-        'Recent athlete development cases are listed below and on the About Me tab. No testimonials are published in this preview.',
+        'Recent athlete development cases are listed below and on the About Me tab.',
       faqs: [
         {
           question: 'What is the difference between Swim, Strength, and Combined?',
@@ -464,7 +454,7 @@ export const siteConfig = {
       includes: [
         '1 video clip under 2 minutes.',
         'Detailed coaching breakdown with 72-hour turnaround.',
-        '100% of the $50 fee credited toward Recruit Ready if you enroll within 14 days.',
+        '100% of the $50 Founding Beta clip fee is credited toward Recruit Ready if you enroll within 14 days.',
       ],
     },
   },
@@ -472,6 +462,36 @@ export const siteConfig = {
     owner: 'Gold Medal Performance',
     slogan:
       'Swim faster. Get stronger. Train smarter. Science-based, not science-bound. Proven swim and strength coaching.',
+    copyright: '© 2026 Gold Medal Performance',
+    privacyLabel: 'Privacy',
+    contactLabel: 'Contact',
+  },
+  privacy: {
+    title: 'PRIVACY NOTICE',
+    intro:
+      'This notice explains how Gold Medal Performance handles information from coaching inquiries and applications.',
+    sections: [
+      {
+        title: 'What we collect',
+        body: 'When an athlete or parent submits an inquiry or coaching application through the Google Form, or emails coachgiordan@gmail.com, we may receive a name, contact details, swimming and training goals, and any video clips shared voluntarily.',
+      },
+      {
+        title: 'How we use it',
+        body: 'We use this information to respond to coaching inquiries, evaluate fit, and deliver coaching or video analysis. Personal information is never sold to third parties.',
+      },
+      {
+        title: 'Athletes Under 18 / Parent & Guardian Consent',
+        body: 'Athletes under 18 should have a parent or legal guardian review and submit inquiries and applications, and approve coaching communication.',
+      },
+      {
+        title: 'Google Forms and Substack',
+        body: "Inquiries may be submitted through Google Forms, which is subject to Google's privacy policy. Newsletter sign-ups through Substack are subject to Substack's privacy policy.",
+      },
+      {
+        title: 'Privacy questions and requests',
+        body: 'For privacy questions, or to ask that submitted information be updated or deleted, email coachgiordan@gmail.com.',
+      },
+    ],
   },
   futureProducts: {
     enabled: false,

@@ -8,7 +8,7 @@ import {
 } from '../src/config/siteConfig'
 
 const ROOT = join(import.meta.dirname, '..')
-const SCAN_DIRS = ['src', 'public', 'index.html']
+const SCAN_DIRS = ['src', 'public', 'index.html', 'scripts']
 const SKIP_EXT = new Set(['.png', '.svg', '.jpg', '.jpeg', '.webp', '.ico'])
 
 const REQUIRED_ATHLETE_ENTRIES = [
@@ -58,13 +58,6 @@ function readableProjectFiles(): string[] {
   })
 }
 
-function srcFiles(): string[] {
-  return collectFiles('src').filter((file) => {
-    const ext = file.slice(file.lastIndexOf('.'))
-    return !SKIP_EXT.has(ext)
-  })
-}
-
 describe('content rules', () => {
   it('keeps every live athlete achievement entry, including the five omitted from the handoff screenshots', () => {
     for (const entry of REQUIRED_ATHLETE_ENTRIES) {
@@ -101,10 +94,14 @@ describe('content rules', () => {
     expect(approvedPriceTokens.length).toBeGreaterThan(0)
   })
 
-  it('contains zero em dashes or en dashes across src', () => {
-    for (const file of srcFiles()) {
+  it('contains zero em dashes or en dashes and no banned phrases', () => {
+    for (const file of readableProjectFiles()) {
       const text = readFileSync(file, 'utf8')
       expect(text, file).not.toMatch(/\u2014|\u2013/)
+      expect(text, file).not.toMatch(/Olympic Coach/)
+      expect(text.toLowerCase(), file).not.toContain('clinic')
+      expect(text, file).not.toContain('Development preview. Not published. Pending owner approval.')
+      expect(text, file).not.toContain('No testimonials are published in this preview.')
     }
   })
 
@@ -113,6 +110,9 @@ describe('content rules', () => {
       'https://docs.google.com/forms/d/e/1FAIpQLSeU37GWRWIA9LRP9BwnKp15gx3EBmLvEoxobJyiBmxEWYvSmQ/viewform',
     )
     expect(siteConfig.links.substack).toBe('https://coachgiordan.substack.com/')
+    expect(siteConfig.links.substackSubscribe).toBe(
+      'https://coachgiordan.substack.com/subscribe',
+    )
     expect(siteConfig.links.youtube).toBe('https://www.youtube.com/@coachgiordan')
     expect(siteConfig.links.instagramScg).toBe(
       'https://www.instagram.com/swimcoachgiordan/',
@@ -120,6 +120,7 @@ describe('content rules', () => {
     expect(siteConfig.links.instagramGmp).toBe(
       'https://www.instagram.com/goldmedalperformance/',
     )
+    expect(siteConfig.links.email).toBe('coachgiordan@gmail.com')
     expect(siteConfig.brand.logoSrc).toBe('/gmp-metallic-logo.png')
     expect(existsSync(join(ROOT, 'public/gmp-metallic-logo.png'))).toBe(true)
     expect(siteConfig.brand.photoUrl).toBe('/brand/giordan-headshot.jpg')
@@ -131,7 +132,30 @@ describe('content rules', () => {
     expect(indexHtml).not.toContain('nofollow')
     expect(indexHtml).toContain('rel="canonical" href="https://gmpswim.com/"')
     expect(indexHtml).toContain('property="og:url" content="https://gmpswim.com/"')
+    expect(indexHtml).toContain('property="og:image" content="https://gmpswim.com/og-image.png"')
+    expect(indexHtml).toContain('name="twitter:card" content="summary_large_image"')
+    expect(indexHtml).toContain('rel="manifest" href="/site.webmanifest"')
+    expect(indexHtml).toContain('"@type": "Person"')
+    expect(indexHtml).toContain('"@type": "Organization"')
+    expect(indexHtml).toContain('coachgiordan@gmail.com')
     expect(readFileSync(join(ROOT, 'public/CNAME'), 'utf8')).toBe('gmpswim.com\n')
+    expect(readFileSync(join(ROOT, 'public/robots.txt'), 'utf8')).toContain(
+      'Sitemap: https://gmpswim.com/sitemap.xml',
+    )
+    const sitemap = readFileSync(join(ROOT, 'public/sitemap.xml'), 'utf8')
+    for (const url of [
+      'https://gmpswim.com/',
+      'https://gmpswim.com/recruit-ready/',
+      'https://gmpswim.com/coaching/',
+      'https://gmpswim.com/video-analysis/',
+      'https://gmpswim.com/privacy/',
+    ]) {
+      expect(sitemap).toContain(url)
+    }
+    expect(existsSync(join(ROOT, 'public/og-image.png'))).toBe(true)
+    expect(existsSync(join(ROOT, 'public/404.html'))).toBe(true)
+    expect(readFileSync(join(ROOT, 'public/404.html'), 'utf8')).toContain('Page not found')
+    expect(readFileSync(join(ROOT, 'public/404.html'), 'utf8')).toContain('Back to Home')
     const css = readFileSync(join(ROOT, 'src/index.css'), 'utf8')
     expect(css).toContain('--ink: #0b0d10')
     expect(css).toContain('--card: #14181d')
@@ -146,6 +170,10 @@ describe('content rules', () => {
     expect(css).not.toMatch(/linear-gradient|radial-gradient/)
     expect(siteConfig.offerings.resources[0]?.title).toBe(
       'Science, research, and talk breakdowns',
+    )
+    expect(siteConfig.offerings.resources[0]?.cta).toBe('Subscribe Free on Substack')
+    expect(siteConfig.offerings.resources[0]?.url).toBe(
+      'https://coachgiordan.substack.com/subscribe',
     )
     expect(siteConfig.brand.slogan).toBe(
       'Swim faster. Get stronger. Train smarter. Science-based, not science-bound. Proven swim and strength coaching.',
@@ -175,8 +203,14 @@ describe('content rules', () => {
     expect(siteConfig.about.bio).toContain(
       'I trained and competed in over 26 countries with coaches around the world',
     )
-    expect(siteConfig.offerings.videoAnalysis.href).toBe('/video-analysis')
+    expect(siteConfig.offerings.videoAnalysis.href).toBe('/video-analysis/')
     expect(siteConfig.offerings.videoAnalysis.cta).toBe('Explore Video Analysis')
+    expect(siteConfig.products.recruitReady.purpose.startsWith('6-month offer')).toBe(true)
+    expect(siteConfig.products.recruitReady.deliverablesTitle).toBe(
+      'What is included (6 months)',
+    )
+    expect(siteConfig.products.recruitReady.guardrailsTitle).toBe('Important limits')
+    expect(JSON.stringify(siteConfig)).not.toContain('/terms')
   })
 
   it('uses the confirmed award title, 201 record-breaking scope, and verified case studies', () => {
@@ -189,6 +223,8 @@ describe('content rules', () => {
       'D1, D2, NAIA, and NJCAA, including 3 pool records',
     )
     expect(siteConfig.about.highlights[0]?.detail.toLowerCase()).not.toContain('program record')
+    expect(siteConfig.about.highlights[2]?.detail).toContain('10+ straight semesters')
+    expect(siteConfig.about.athleteGroups[1]?.items).toContain('5x NAIA All-Americans')
     expect(siteConfig.about.caseStudies).toEqual([
       {
         id: '100-breaststroke-female',
@@ -210,9 +246,9 @@ describe('content rules', () => {
         id: '100-breaststroke-male',
         event: '100 Breaststroke (Male)',
         start: '57.82',
-        end: '54.17',
+        end: '54.03',
         timeframe: '3 seasons',
-        drop: '3.65-second drop',
+        drop: '3.79-second drop',
       },
     ])
     expect(blob).not.toMatch(/\bSam\b|\bMoana\b|\bEli\b/)

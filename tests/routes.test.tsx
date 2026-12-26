@@ -44,11 +44,11 @@ describe('routes', () => {
     )
     expect(screen.getByRole('img', { name: 'Giordan Harris' })).toHaveAttribute(
       'width',
-      '1024',
+      '512',
     )
     expect(screen.getByRole('img', { name: 'Giordan Harris' })).toHaveAttribute(
       'height',
-      '1024',
+      '512',
     )
     expect(screen.queryByText('Photo pending.')).not.toBeInTheDocument()
     expect(screen.getByRole('tab', { name: 'Offerings' })).toHaveAttribute(
@@ -57,15 +57,15 @@ describe('routes', () => {
     )
     expect(screen.getByRole('link', { name: 'Explore Recruit Ready' })).toHaveAttribute(
       'href',
-      '/recruit-ready',
+      '/recruit-ready/',
     )
     expect(screen.getByRole('link', { name: 'Explore 1:1 Coaching' })).toHaveAttribute(
       'href',
-      '/coaching',
+      '/coaching/',
     )
     expect(screen.getByRole('link', { name: 'Explore Video Analysis' })).toHaveAttribute(
       'href',
-      '/video-analysis',
+      '/video-analysis/',
     )
     expect(
       screen.getByText('Single-clip swim or lifting technique breakdown with 72-hour turnaround'),
@@ -75,8 +75,28 @@ describe('routes', () => {
     expect(
       screen.getByText('Science, research, and talk breakdowns'),
     ).toBeInTheDocument()
+    expect(screen.getByText(/Free newsletter/)).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: /Subscribe Free on Substack/ })).toHaveAttribute(
+      'href',
+      'https://coachgiordan.substack.com/subscribe',
+    )
     expect(screen.queryByText('Coach Giordan', { exact: true })).not.toBeInTheDocument()
     expect(screen.queryByText(/daily/i)).not.toBeInTheDocument()
+    expect(screen.getByRole('link', { name: 'Privacy' })).toHaveAttribute('href', '/privacy/')
+    expect(screen.getByRole('link', { name: 'coachgiordan@gmail.com' })).toHaveAttribute(
+      'href',
+      'mailto:coachgiordan@gmail.com',
+    )
+    expect(screen.getByText('© 2026 Gold Medal Performance')).toBeInTheDocument()
+  })
+
+  it('opens the About Me tab from the #about hash', () => {
+    renderAt('/#about')
+    expect(screen.getByRole('tab', { name: 'About Me' })).toHaveAttribute(
+      'aria-selected',
+      'true',
+    )
+    expect(screen.getByRole('heading', { name: 'Coaching Highlights' })).toBeInTheDocument()
   })
 
   it('renders About Me with the full athlete inventory when expanded and no dollar figures', async () => {
@@ -127,8 +147,8 @@ describe('routes', () => {
     expect(screen.getByText('4:44.06 to 4:35.16')).toBeInTheDocument()
     expect(screen.getByText('8.90-second drop')).toBeInTheDocument()
     expect(screen.getByText('100 Breaststroke (Male)')).toBeInTheDocument()
-    expect(screen.getByText('57.82 to 54.17')).toBeInTheDocument()
-    expect(screen.getByText('3.65-second drop')).toBeInTheDocument()
+    expect(screen.getByText('57.82 to 54.03')).toBeInTheDocument()
+    expect(screen.getByText('3.79-second drop')).toBeInTheDocument()
     expect(screen.queryByText(/Pending athlete approval/)).not.toBeInTheDocument()
     expect(screen.queryByText(/\bSam\b|\bMoana\b|\bEli\b/)).not.toBeInTheDocument()
     expect(screen.getAllByText(/Team Marshall Islands/).length).toBeGreaterThan(0)
@@ -136,10 +156,11 @@ describe('routes', () => {
   })
 
   it('renders the Recruit Ready product page with the locked 6-month offer', () => {
-    renderAt('/recruit-ready')
+    renderAt('/recruit-ready/')
     expect(screen.queryByText(/Development preview/i)).not.toBeInTheDocument()
+    expect(screen.queryByText(/No testimonials are published in this preview/i)).not.toBeInTheDocument()
     expect(screen.getByRole('heading', { name: 'RECRUIT READY' })).toBeInTheDocument()
-    expect(screen.getByRole('heading', { name: 'Required guardrails' })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'Important limits' })).toBeInTheDocument()
     expect(
       screen.getByText(
         'Recruit Ready prepares a swimmer for college recruiting. It does not promise a roster spot or a scholarship.',
@@ -162,22 +183,32 @@ describe('routes', () => {
     expect(screen.getByText('Standard Rate')).toBeInTheDocument()
     expect(screen.getByText('$2,400 upfront')).toBeInTheDocument()
     expect(screen.getByText('or $450/month for 6 months')).toBeInTheDocument()
-    expect(screen.getByRole('heading', { name: 'Locked deliverables (6 months)' })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'What is included (6 months)' })).toBeInTheDocument()
     expect(
       screen.getByText('Swim-specific dryland and strength programming'),
     ).toBeInTheDocument()
     expect(screen.getByRole('heading', { name: 'Weekly rhythm and communication' })).toBeInTheDocument()
     expect(screen.getByRole('heading', { name: 'Application process' })).toBeInTheDocument()
-    expect(screen.getByRole('heading', { name: 'Verified results' })).toBeInTheDocument()
+    expect(
+      screen.getByRole('heading', { name: 'Recent Athlete Development Cases' }),
+    ).toBeInTheDocument()
+    expect(screen.queryByRole('heading', { name: 'Verified results' })).not.toBeInTheDocument()
     expect(
       screen.getByText(
         '100 Breaststroke (Female): 1:07.43 to 1:02.73 in 2 seasons (4.70-second drop).',
       ),
     ).toBeInTheDocument()
+    expect(
+      screen.getByText(
+        '100 Breaststroke (Male): 57.82 to 54.03 in 3 seasons (3.79-second drop).',
+      ),
+    ).toBeInTheDocument()
     expect(screen.getByRole('heading', { name: 'FAQ' })).toBeInTheDocument()
     expect(screen.queryByText('Pricing to be confirmed')).not.toBeInTheDocument()
     expect(screen.queryByText('Performance Coaching')).not.toBeInTheDocument()
-    expect(screen.getByRole('link', { name: 'Apply for Recruit Ready' })).toHaveAttribute(
+    expect(screen.queryByText(/One locked 6-month offer/)).not.toBeInTheDocument()
+    expect(screen.getAllByRole('link', { name: 'Apply for Recruit Ready' })).toHaveLength(2)
+    expect(screen.getAllByRole('link', { name: 'Apply for Recruit Ready' })[0]).toHaveAttribute(
       'href',
       siteConfig.links.application,
     )
@@ -191,12 +222,13 @@ describe('routes', () => {
     )
     expect(
       screen.getByRole('link', { name: 'Individualized 1:1 Coaching' }),
-    ).toHaveAttribute('href', '/coaching')
+    ).toHaveAttribute('href', '/coaching/')
   })
 
   it('renders the 1:1 coaching product page with published pathway pricing', () => {
-    renderAt('/coaching')
+    renderAt('/coaching/')
     expect(screen.queryByText(/Development preview/i)).not.toBeInTheDocument()
+    expect(screen.queryByText(/No testimonials are published in this preview/i)).not.toBeInTheDocument()
     expect(
       screen.getByRole('heading', { name: 'INDIVIDUALIZED 1:1 COACHING' }),
     ).toBeInTheDocument()
@@ -210,19 +242,23 @@ describe('routes', () => {
         'Does not include college recruiting mentorship. Recruit Ready covers recruiting mentorship.',
       ),
     ).toBeInTheDocument()
+    expect(
+      screen.getByRole('heading', { name: 'Recent Athlete Development Cases' }),
+    ).toBeInTheDocument()
     expect(screen.queryByText('Pricing to be confirmed')).not.toBeInTheDocument()
-    expect(screen.getByRole('link', { name: 'Apply for 1:1 Coaching' })).toHaveAttribute(
+    expect(screen.getAllByRole('link', { name: 'Apply for 1:1 Coaching' })).toHaveLength(2)
+    expect(screen.getAllByRole('link', { name: 'Apply for 1:1 Coaching' })[0]).toHaveAttribute(
       'href',
       siteConfig.links.application,
     )
     expect(screen.getByRole('link', { name: 'Recruit Ready' })).toHaveAttribute(
       'href',
-      '/recruit-ready',
+      '/recruit-ready/',
     )
   })
 
   it('renders the standalone video analysis page with locked pricing', () => {
-    renderAt('/video-analysis')
+    renderAt('/video-analysis/')
     expect(screen.queryByText(/Development preview/i)).not.toBeInTheDocument()
     expect(
       screen.getByRole('heading', { name: 'STANDALONE VIDEO ANALYSIS' }),
@@ -236,7 +272,7 @@ describe('routes', () => {
     expect(screen.getByText('$75')).toBeInTheDocument()
     expect(
       screen.getByText(
-        '100% of the $50 fee credited toward Recruit Ready if you enroll within 14 days.',
+        '100% of the $50 Founding Beta clip fee is credited toward Recruit Ready if you enroll within 14 days.',
       ),
     ).toBeInTheDocument()
     expect(screen.getByRole('link', { name: 'Request Video Analysis' })).toHaveAttribute(
@@ -250,10 +286,29 @@ describe('routes', () => {
     )
     expect(screen.getByRole('link', { name: 'Recruit Ready' })).toHaveAttribute(
       'href',
-      '/recruit-ready',
+      '/recruit-ready/',
     )
     expect(
       screen.getByRole('link', { name: 'Individualized 1:1 Coaching' }),
-    ).toHaveAttribute('href', '/coaching')
+    ).toHaveAttribute('href', '/coaching/')
+  })
+
+  it('renders the privacy notice and a real not-found page', () => {
+    const privacy = renderAt('/privacy/')
+    expect(screen.getByRole('heading', { name: 'PRIVACY NOTICE' })).toBeInTheDocument()
+    expect(
+      screen.getByRole('heading', { name: 'Athletes Under 18 / Parent & Guardian Consent' }),
+    ).toBeInTheDocument()
+    expect(screen.getByText(/never sold to third parties/)).toBeInTheDocument()
+    expect(screen.getAllByRole('link', { name: 'Privacy' })[0]).toHaveAttribute(
+      'href',
+      '/privacy/',
+    )
+    expect(screen.queryByText(/Terms/)).not.toBeInTheDocument()
+    privacy.unmount()
+
+    renderAt('/missing-page')
+    expect(screen.getByRole('heading', { name: 'Page not found' })).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: 'Back to Home' })).toHaveAttribute('href', '/')
   })
 })
