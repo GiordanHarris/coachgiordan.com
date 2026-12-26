@@ -1,13 +1,13 @@
 import { Link } from 'react-router-dom'
-import { siteConfig } from '../config/siteConfig'
+import { formatDeliverable, siteConfig } from '../config/siteConfig'
 import { DisplayText } from './DisplayText'
 
 export function Offerings() {
   const { offerings, brand, products } = siteConfig
   const recruitHighlights = [
     products.recruitReady.purpose,
-    products.recruitReady.deliverables[0],
-    products.recruitReady.deliverables[4],
+    formatDeliverable(products.recruitReady.deliverables[0]),
+    formatDeliverable(products.recruitReady.deliverables[4]),
   ]
 
   return (

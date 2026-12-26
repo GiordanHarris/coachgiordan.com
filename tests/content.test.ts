@@ -222,6 +222,73 @@ describe('content rules', () => {
     expect(siteConfig.products.recruitReady.deliverablesTitle).toBe(
       'What is included (6 months)',
     )
+    expect(siteConfig.brand.promise).toBe(
+      'Build skill-based speed, real power, and a smarter path to your next level.',
+    )
+    expect(siteConfig.brand.supporting).toBe(
+      'Individualized swim coaching, strength & conditioning, and college recruiting mentorship built on smart volume, progressive overload, and Olympic-level training principles.',
+    )
+    expect(siteConfig.credentialsStrip).toBe(
+      'ASCA Level 3 | ISCA Bronze | NASM | 2025 Sun Conference Coach of the Year',
+    )
+    expect(siteConfig.products.recruitReady.billingNote).toBe(
+      'Secure Stripe billing for a 6-month coaching commitment. Enrollment and payment happen only after your introductory consultation and signed coaching agreement.',
+    )
+    expect(siteConfig.products.recruitReady.applySupport).toBe(
+      'Takes 3 minutes. Applications are reviewed personally for fit, and qualified athletes are invited to an introductory consultation (parent or guardian joins if under 18).',
+    )
+    expect(siteConfig.products.recruitReady.process[0]).toBe(
+      'Complete your Recruit Ready application.',
+    )
+    expect(siteConfig.products.recruitReady.faqs[3]?.answer).toBe(
+      'Click Apply for Recruit Ready to submit your application. Every application is reviewed for fit, and qualified athletes are invited to an introductory consultation. A parent or guardian must join that call if the swimmer is under 18.',
+    )
+    expect(siteConfig.products.recruitReady.bottomCta).toEqual({
+      heading: 'Ready to train with a plan for college swimming?',
+      support:
+        'Founding spots are limited to the first 3 athletes or March 31, 2027, whichever comes first. Submit your application for a personal fit review.',
+      button: 'Apply for Recruit Ready',
+    })
+    expect(siteConfig.products.recruitReady.deliverables).toEqual([
+      {
+        benefit: 'Build explosive power for starts, turns, and finishes:',
+        detail:
+          'Individualized, swim-specific dryland and strength programming built around progressive overload.',
+      },
+      {
+        benefit: 'Stay healthy and recover faster between heavy training blocks:',
+        detail: 'Targeted mobility and recovery protocols matched to your weekly workload.',
+      },
+      {
+        benefit:
+          'Sharpen race skills without adding junk yardage or conflicting with your team:',
+        detail:
+          'Focused swim add-ons designed to complement club practice (never replaces your club coach).',
+      },
+      {
+        benefit:
+          'Fix technical leaks in the water and weight room before they become habits:',
+        detail: 'Regular swim and strength technique video reviews with a 72-hour turnaround.',
+      },
+      {
+        benefit: 'Navigate college recruiting with a clear plan instead of guessing:',
+        detail:
+          'Hands-on recruiting mentorship covering your target school list, recruiting timeline, and how to present yourself and communicate with college coaches (the athlete always remains the voice).',
+      },
+      {
+        benefit: 'Understand the US college pathway as an international athlete:',
+        detail:
+          'Practical guidance on the US recruiting timeline and process for international swimmers, with official eligibility and visa rules directed to official sources.',
+      },
+    ])
+    expect(JSON.stringify(siteConfig.products.recruitReady)).not.toContain(
+      'central intake form',
+    )
+    expect(siteConfig.products.recruitReady.founding.upfront).toBe('$1,800 upfront')
+    expect(siteConfig.products.recruitReady.founding.upfrontNote).toBe('$300/mo equivalent')
+    expect(siteConfig.products.recruitReady.founding.monthly).toBe('$350/month for 6 months')
+    expect(siteConfig.products.recruitReady.standard.upfront).toBe('$2,400 upfront')
+    expect(siteConfig.products.recruitReady.standard.monthly).toBe('$450/month for 6 months')
     expect(siteConfig.products.recruitReady.guardrailsTitle).toBe('Important limits')
     expect(JSON.stringify(siteConfig)).not.toContain('/terms')
   })
