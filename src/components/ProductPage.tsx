@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import { siteConfig } from '../config/siteConfig'
+import { BrandLockup } from './BrandLockup'
 import { DisplayText } from './DisplayText'
 import { PageMeta } from './PageMeta'
 import { SiteFooter } from './SiteFooter'
@@ -40,13 +41,7 @@ export function ProductPage({ kind }: ProductPageProps) {
         </p>
 
         <section>
-          <img
-            className="logo"
-            src={siteConfig.brand.logoSrc}
-            alt={siteConfig.brand.logoAlt}
-            width={168}
-            height={72}
-          />
+          <BrandLockup />
           <DisplayText as="h1" text={product.title} className="size-display" />
           <p className="size-body" style={{ marginTop: '0.85rem' }}>
             {product.purpose}

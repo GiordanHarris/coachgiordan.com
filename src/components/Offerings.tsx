@@ -12,7 +12,7 @@ export function Offerings() {
       id="panel-offerings"
       aria-labelledby="tab-offerings"
     >
-      <p className="display size-heading" style={{ textAlign: 'center' }}>
+      <p className="display size-heading tagline" style={{ textAlign: 'center' }}>
         {brand.slogan}
       </p>
 

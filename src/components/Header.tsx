@@ -1,4 +1,5 @@
 import { siteConfig } from '../config/siteConfig'
+import { BrandLockup } from './BrandLockup'
 import { DisplayText } from './DisplayText'
 import { Portrait } from './Portrait'
 
@@ -7,18 +8,12 @@ export function Header() {
 
   return (
     <header className="section-stack" style={{ gap: '0.9rem', alignItems: 'center', textAlign: 'center' }}>
-      <img
-        className="logo"
-        src={brand.logoSrc}
-        alt={brand.logoAlt}
-        width={168}
-        height={72}
-      />
+      <BrandLockup />
       <Portrait />
-      <DisplayText as="h1" text={brand.personName} className="size-display" />
+      <DisplayText as="h1" text={brand.personName} className="size-display hero-name" />
       <DisplayText as="p" text={brand.title} className="size-heading" />
       <p className="size-body muted">{brand.founder}</p>
-      <DisplayText as="p" text={brand.promise} className="size-heading" />
+      <DisplayText as="p" text={brand.promise} className="size-heading hero-promise" />
       <p className="size-body muted" style={{ maxWidth: '38rem' }}>
         {brand.supporting}
       </p>

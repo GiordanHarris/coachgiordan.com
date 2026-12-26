@@ -30,7 +30,7 @@ export const siteConfig = {
   staging: {
     banner: 'Development preview. Not published. Pending owner approval.',
     logoNote:
-      'GMP logo is draft v0.2 pending final logo sign-off. File: GMP_logo-one-colour_white_v0.2.svg.',
+      'GMP logo is the metallic gold wave mark on Ink. File: gmp-metallic-logo.png.',
     photoNote: 'Approved coaching portrait is in use in the Hub header.',
     typographyNote: 'Working type: Oswald Bold and Inter, pending GMP typography sign-off.',
     accentNote: 'Primary CTA uses locked GMP Gold #C9A32C with Ink text.',
@@ -50,7 +50,7 @@ export const siteConfig = {
   brand: {
     name: 'Gold Medal Performance',
     shortName: 'GMP',
-    logoSrc: '/brand/GMP_logo-one-colour_white_v0.2.svg',
+    logoSrc: '/gmp-metallic-logo.png',
     logoAlt: 'Gold Medal Performance',
     logoBlackSrc: '/brand/GMP_logo-one-colour_black_v0.2.svg',
     scgLogoSrc: '/brand/SCG_logo-horizontal_white_v0.2.svg',
@@ -64,7 +64,8 @@ export const siteConfig = {
     promise: 'Elite coaching. Every level. Built around you.',
     supporting:
       'Individualized swim coaching and strength & conditioning, built on Olympic experience, sports science, and proven training principles.',
-    slogan: 'Swim faster. Get stronger. Train smarter.',
+    slogan:
+      'Swim faster. Get stronger. Train smarter. Science-based, not science-bound. Proven swim and strength coaching.',
   },
   meta: {
     hubTitle: 'Gold Medal Performance | Giordan Harris | Swim & Strength Coaching',
@@ -107,14 +108,14 @@ export const siteConfig = {
       badge: 'Featured Program',
       title: 'RECRUIT READY',
       description:
-        'Individualized swim and strength coaching for ambitious club and high school swimmers preparing for collegiate and higher-level competition, with mentorship from a former collegiate head coach.',
+        'For club, high school, and international athletes aspiring to swim in college.',
       cta: 'Explore Recruit Ready',
       href: '/recruit-ready',
     },
     oneToOne: {
       title: 'INDIVIDUALIZED 1:1 COACHING',
       description:
-        'Personalized virtual swim coaching, swim-specific strength and conditioning, or an integrated approach combining both, tailored to your training needs, ability level and goals.',
+        'Virtual swim coaching, strength & conditioning, or a combined program.',
       tags: ['Swim', 'Strength', 'Combined'],
       cta: 'Explore 1:1 Coaching',
       href: '/coaching',
@@ -130,7 +131,7 @@ export const siteConfig = {
     resources: [
       {
         id: 'substack',
-        title: 'Coach Giordan',
+        title: 'Science, research, and talk breakdowns',
         description:
           'Evidence-based swimming research, training physiology, strength development and practical coaching insights.',
         cta: 'Read Coach Giordan',
@@ -166,8 +167,8 @@ export const siteConfig = {
   about: {
     experience:
       'Nearly two decades of experience as an Olympic athlete and collegiate and club coach, distilled into individualized training built around you.',
-    bio: "I'm Giordan Harris, a two-time Olympian representing the Marshall Islands, former collegiate head swim coach, international national-team coach, and sports performance coach. I founded Gold Medal Performance to bring an integrated approach to swimming and athletic development, with training built around the athlete, not a one-size-fits-all system.",
-    highlightsTitle: 'Career Highlights',
+    bio: "I'm Giordan Harris, a two-time Olympian representing the Marshall Islands, former collegiate head swim coach, international national-team coach, and sports performance coach. I founded Gold Medal Performance to bring an integrated approach to swimming and athletic development, with training built around the athlete, not a one-size-fits-all system. I trained and competed in over 26 countries with coaches around the world and incorporate the best of everything I learned for my athletes. I built GMP to give athletes the coaching, training, and knowledge I felt was missing so they can reach the next level.",
+    highlightsTitle: 'Coaching Highlights',
     highlights: [
       {
         value: '201',
@@ -232,9 +233,8 @@ export const siteConfig = {
         ],
       },
     ] satisfies AthleteGroup[],
-    caseStudiesTitle: 'Athlete Development Case Studies',
-    caseStudiesIntro:
-      'Verified, anonymized athlete development results.',
+    caseStudiesTitle: 'Recent Athlete Development Cases',
+    caseStudiesIntro: '',
     caseStudies: [
       {
         id: '100-breaststroke-female',
@@ -262,7 +262,7 @@ export const siteConfig = {
       },
     ] satisfies CaseStudy[],
     philosophyTitle: 'How I Coach',
-    philosophyAnchor: 'Science-based. Not science-bound.',
+    philosophyAnchor: 'Science-based, not science-bound',
     philosophyBody: [
       'I combine technical skill development, targeted energy-system training, progressive overload, and individualized periodization in the pool and weight room.',
       "The goal is not simply to train harder or accumulate more volume. It's to create the right adaptations at the right time, based on the individual athlete and their goals.",
@@ -306,7 +306,7 @@ export const siteConfig = {
     recruitReady: {
       title: 'RECRUIT READY',
       audience:
-        'For ambitious club and high school swimmers preparing for collegiate and higher-level competition.',
+        'For club, high school, and international athletes aspiring to swim in college.',
       purpose:
         'One locked 6-month offer: individualized swim and strength coaching with college recruiting mentorship.',
       whoFor: [
@@ -354,7 +354,7 @@ export const siteConfig = {
         'Recruit Ready is explicitly not a recruiting agency.',
       ],
       results:
-        'Verified, anonymized athlete development results are listed below and on the About Me tab. No testimonials are published in this preview.',
+        'Recent athlete development cases are listed below and on the About Me tab. No testimonials are published in this preview.',
       faqs: [
         {
           question: 'Does Recruit Ready guarantee that I will be recruited?',
@@ -422,7 +422,7 @@ export const siteConfig = {
       exclusion:
         'Does not include college recruiting mentorship. Recruit Ready covers recruiting mentorship.',
       results:
-        'Verified, anonymized athlete development results are listed below and on the About Me tab. No testimonials are published in this preview.',
+        'Recent athlete development cases are listed below and on the About Me tab. No testimonials are published in this preview.',
       faqs: [
         {
           question: 'What is the difference between Swim, Strength, and Combined?',
@@ -470,7 +470,8 @@ export const siteConfig = {
   },
   footer: {
     owner: 'Gold Medal Performance',
-    slogan: 'Swim faster. Get stronger. Train smarter.',
+    slogan:
+      'Swim faster. Get stronger. Train smarter. Science-based, not science-bound. Proven swim and strength coaching.',
   },
   futureProducts: {
     enabled: false,

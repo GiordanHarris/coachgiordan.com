@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import { BrandLockup } from '../components/BrandLockup'
 import { DisplayText } from '../components/DisplayText'
 import { PageMeta } from '../components/PageMeta'
 import { SiteFooter } from '../components/SiteFooter'
@@ -21,13 +22,7 @@ export function VideoAnalysisPage() {
         </p>
 
         <section>
-          <img
-            className="logo"
-            src={siteConfig.brand.logoSrc}
-            alt={siteConfig.brand.logoAlt}
-            width={168}
-            height={72}
-          />
+          <BrandLockup />
           <DisplayText as="h1" text={offer.title} className="size-display" />
           <p className="size-body" style={{ marginTop: '0.85rem' }}>
             {offer.purpose}

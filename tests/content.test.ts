@@ -1,4 +1,4 @@
-import { readdirSync, readFileSync, statSync } from 'node:fs'
+import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs'
 import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import {
@@ -120,9 +120,8 @@ describe('content rules', () => {
     expect(siteConfig.links.instagramGmp).toBe(
       'https://www.instagram.com/goldmedalperformance/',
     )
-    expect(siteConfig.brand.logoSrc).toBe(
-      '/brand/GMP_logo-one-colour_white_v0.2.svg',
-    )
+    expect(siteConfig.brand.logoSrc).toBe('/gmp-metallic-logo.png')
+    expect(existsSync(join(ROOT, 'public/gmp-metallic-logo.png'))).toBe(true)
     expect(siteConfig.brand.photoUrl).toBe('/brand/giordan-headshot.jpg')
     const indexHtml = readFileSync(join(ROOT, 'index.html'), 'utf8')
     expect(indexHtml).toContain('GMP_logo-one-colour_white_v0.2.svg')
@@ -145,7 +144,37 @@ describe('content rules', () => {
     expect(css.toLowerCase()).not.toContain('#ffd60a')
     expect(css.toLowerCase()).not.toContain('#1478b0')
     expect(css).not.toMatch(/linear-gradient|radial-gradient/)
-    expect(siteConfig.offerings.resources[0]?.title).toBe('Coach Giordan')
+    expect(siteConfig.offerings.resources[0]?.title).toBe(
+      'Science, research, and talk breakdowns',
+    )
+    expect(siteConfig.brand.slogan).toBe(
+      'Swim faster. Get stronger. Train smarter. Science-based, not science-bound. Proven swim and strength coaching.',
+    )
+    expect(siteConfig.offerings.recruitReady.description).toBe(
+      'For club, high school, and international athletes aspiring to swim in college.',
+    )
+    expect(siteConfig.products.recruitReady.audience).toBe(
+      'For club, high school, and international athletes aspiring to swim in college.',
+    )
+    expect(siteConfig.offerings.oneToOne.description).toBe(
+      'Virtual swim coaching, strength & conditioning, or a combined program.',
+    )
+    expect(siteConfig.about.highlightsTitle).toBe('Coaching Highlights')
+    expect(siteConfig.about.caseStudiesTitle).toBe(
+      'Recent Athlete Development Cases',
+    )
+    expect(siteConfig.about.philosophyAnchor).toBe(
+      'Science-based, not science-bound',
+    )
+    expect(JSON.stringify(siteConfig).toLowerCase()).not.toContain(
+      'verified anonymized',
+    )
+    expect(JSON.stringify(siteConfig).toLowerCase()).not.toContain(
+      'verified, anonymized',
+    )
+    expect(siteConfig.about.bio).toContain(
+      'I trained and competed in over 26 countries with coaches around the world',
+    )
     expect(siteConfig.offerings.videoAnalysis.href).toBe('/video-analysis')
     expect(siteConfig.offerings.videoAnalysis.cta).toBe('Explore Video Analysis')
   })
