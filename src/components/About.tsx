@@ -73,7 +73,7 @@ export function About({ expandAll = false }: AboutProps) {
                   onClick={() => toggleGroup(group.id)}
                 >
                   <span className="display size-heading">{group.title}</span>
-                  <span className="size-label quiet">{open ? 'Hide' : 'Show'}</span>
+                  <span className="size-label credential-toggle">{open ? 'Hide' : 'Show'}</span>
                 </button>
                 {open ? (
                   <ul

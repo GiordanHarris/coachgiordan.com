@@ -155,7 +155,8 @@ a {
 
 .card-credential .accordion-btn,
 .card-credential .credential-list,
-.card-credential .credential-list li {
+.card-credential .credential-list li,
+.card-credential .credential-toggle {
   color: var(--white);
 }
 
