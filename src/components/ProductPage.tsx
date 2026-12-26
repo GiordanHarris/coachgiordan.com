@@ -11,24 +11,37 @@ type ProductPageProps = {
   kind: ProductKind
 }
 
-function ApplyCard({
-  label,
-  href,
-}: {
-  label: string
-  href: string
-}) {
+function RecruitReadyApplyCard() {
   return (
     <section className="card">
       <h2 className="display size-heading">Apply</h2>
       <p className="size-body muted" style={{ margin: '0.65rem 0 0.9rem' }}>
-        Applications use the central intake form.
+        {siteConfig.products.recruitReady.applySupport}
       </p>
-      <Link className="btn btn-primary" to={href}>
-        {label}
+      <Link className="btn btn-primary" to={siteConfig.links.applyRecruitReady}>
+        {siteConfig.products.applyRecruitReady}
       </Link>
     </section>
   )
+}
+
+function RecruitReadyBottomCta() {
+  const cta = siteConfig.products.recruitReady.bottomCta
+  return (
+    <section className="card bottom-cta">
+      <h2 className="display size-heading">{cta.heading}</h2>
+      <p className="size-body muted" style={{ margin: '0.65rem 0 0.9rem' }}>
+        {cta.support}
+      </p>
+      <Link className="btn btn-primary" to={siteConfig.links.applyRecruitReady}>
+        {cta.button}
+      </Link>
+    </section>
+  )
+}
+
+function CredentialsStrip() {
+  return <p className="credentials-strip">{siteConfig.credentialsStrip}</p>
 }
 
 function CoachingApplyCard() {
@@ -75,7 +88,6 @@ function CaseStudyCards() {
 
 export function ProductPage({ kind }: ProductPageProps) {
   const isRecruitReady = kind === 'recruitReady'
-  const applyLabel = siteConfig.products.applyRecruitReady
   const siblingHref = isRecruitReady ? '/coaching/' : '/recruit-ready/'
   const siblingLabel = isRecruitReady
     ? siteConfig.products.siblingCoaching
@@ -152,13 +164,11 @@ export function ProductPage({ kind }: ProductPageProps) {
           </section>
         </div>
 
+        {isRecruitReady ? <CredentialsStrip /> : null}
+
         {isRecruitReady ? <RecruitReadyPricing /> : <CoachingPricing />}
 
-        {isRecruitReady ? (
-          <ApplyCard label={applyLabel} href={siteConfig.links.applyRecruitReady} />
-        ) : (
-          <CoachingApplyCard />
-        )}
+        {isRecruitReady ? <RecruitReadyApplyCard /> : <CoachingApplyCard />}
 
         {isRecruitReady ? <RecruitReadyDetails /> : <CoachingDetails />}
 
@@ -189,11 +199,7 @@ export function ProductPage({ kind }: ProductPageProps) {
           </div>
         </section>
 
-        {isRecruitReady ? (
-          <ApplyCard label={applyLabel} href={siteConfig.links.applyRecruitReady} />
-        ) : (
-          <CoachingApplyCard />
-        )}
+        {isRecruitReady ? <RecruitReadyBottomCta /> : <CoachingApplyCard />}
 
         <nav className="return-row" aria-label="Return links">
           <Link className="btn btn-secondary" to="/">
@@ -249,6 +255,7 @@ function RecruitReadyPricing() {
           </p>
         </article>
       </div>
+      <p className="billing-note">{offer.billingNote}</p>
       <div className="cta-bar">
         <Link className="btn btn-primary" to={siteConfig.links.applyRecruitReady}>
           {siteConfig.products.applyRecruitReady}
@@ -267,8 +274,11 @@ function RecruitReadyDetails() {
         <h2 className="display size-heading">{offer.deliverablesTitle}</h2>
         <div className="deliverable-grid" style={{ marginTop: '0.85rem' }}>
           {offer.deliverables.map((item) => (
-            <article className="deliverable-card" key={item}>
-              <p className="size-body muted">{item}</p>
+            <article className="deliverable-card" key={item.benefit}>
+              <p className="size-body muted">
+                <strong className="deliverable-benefit">{item.benefit}</strong>{' '}
+                {item.detail}
+              </p>
             </article>
           ))}
         </div>
@@ -289,7 +299,7 @@ function RecruitReadyDetails() {
         <section className="card">
           <h2 className="display size-heading">Application process</h2>
           <ol className="size-body muted" style={{ margin: '0.75rem 0 0', paddingLeft: '1.2rem' }}>
-            {siteConfig.products.process.map((step) => (
+            {offer.process.map((step) => (
               <li key={step} style={{ marginBottom: '0.35rem' }}>
                 {step}
               </li>

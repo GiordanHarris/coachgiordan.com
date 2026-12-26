@@ -41,9 +41,9 @@ export const siteConfig = {
     personName: 'GIORDAN HARRIS',
     title: '2x Olympian | Swim & Sports Performance Coach',
     founder: 'Founder, Gold Medal Performance',
-    promise: 'Elite coaching. Every level. Built around you.',
+    promise: 'Build skill-based speed, real power, and a smarter path to your next level.',
     supporting:
-      'Individualized swim coaching and strength & conditioning, built on Olympic experience, sports science, and proven training principles.',
+      'Individualized swim coaching, strength & conditioning, and college recruiting mentorship built on smart volume, progressive overload, and Olympic-level training principles.',
     slogan:
       'Swim faster. Get stronger. Train smarter. Science-based, not science-bound. Proven swim and strength coaching.',
   },
@@ -76,6 +76,8 @@ export const siteConfig = {
     { value: '9+', label: 'years collegiate swim coaching' },
     { value: '6+', label: 'years collegiate strength & conditioning coaching' },
   ],
+  credentialsStrip:
+    'ASCA Level 3 | ISCA Bronze | NASM | 2025 Sun Conference Coach of the Year',
   tabs: {
     offerings: 'Offerings',
     about: 'About Me',
@@ -331,14 +333,49 @@ export const siteConfig = {
         upfront: '$2,400 upfront',
         monthly: '$450/month for 6 months',
       },
+      billingNote:
+        'Secure Stripe billing for a 6-month coaching commitment. Enrollment and payment happen only after your introductory consultation and signed coaching agreement.',
+      applySupport:
+        'Takes 3 minutes. Applications are reviewed personally for fit, and qualified athletes are invited to an introductory consultation (parent or guardian joins if under 18).',
+      process: [
+        'Complete your Recruit Ready application.',
+        'Applications are reviewed for fit.',
+        'Qualified applicants are invited to an introductory consultation.',
+        'Enrollment follows the published offer after the consultation and agreement.',
+        'Onboarding begins after enrollment.',
+      ],
       deliverablesTitle: 'What is included (6 months)',
       deliverables: [
-        'Swim-specific dryland and strength programming',
-        'Mobility and recovery protocols',
-        'Swim add-ons built to work alongside club practice (does not replace your club coach)',
-        'Swim technique video review and S&C technique video review (72-hour turnaround)',
-        'College recruiting mentorship (target school list, recruiting timeline, how to present yourself and communicate with college coaches; athlete remains the voice)',
-        'International swimmer US recruiting path guidance (official eligibility and visa rules directed to official sources)',
+        {
+          benefit: 'Build explosive power for starts, turns, and finishes:',
+          detail:
+            'Individualized, swim-specific dryland and strength programming built around progressive overload.',
+        },
+        {
+          benefit: 'Stay healthy and recover faster between heavy training blocks:',
+          detail: 'Targeted mobility and recovery protocols matched to your weekly workload.',
+        },
+        {
+          benefit:
+            'Sharpen race skills without adding junk yardage or conflicting with your team:',
+          detail:
+            'Focused swim add-ons designed to complement club practice (never replaces your club coach).',
+        },
+        {
+          benefit:
+            'Fix technical leaks in the water and weight room before they become habits:',
+          detail: 'Regular swim and strength technique video reviews with a 72-hour turnaround.',
+        },
+        {
+          benefit: 'Navigate college recruiting with a clear plan instead of guessing:',
+          detail:
+            'Hands-on recruiting mentorship covering your target school list, recruiting timeline, and how to present yourself and communicate with college coaches (the athlete always remains the voice).',
+        },
+        {
+          benefit: 'Understand the US college pathway as an international athlete:',
+          detail:
+            'Practical guidance on the US recruiting timeline and process for international swimmers, with official eligibility and visa rules directed to official sources.',
+        },
       ],
       rhythmTitle: 'Weekly rhythm and communication',
       rhythm: [
@@ -354,6 +391,12 @@ export const siteConfig = {
       ],
       results:
         'Recent athlete development cases are listed below and on the About Me tab.',
+      bottomCta: {
+        heading: 'Ready to train with a plan for college swimming?',
+        support:
+          'Founding spots are limited to the first 3 athletes or March 31, 2027, whichever comes first. Submit your application for a personal fit review.',
+        button: 'Apply for Recruit Ready',
+      },
       faqs: [
         {
           question: 'Does Recruit Ready guarantee that I will be recruited?',
@@ -373,7 +416,7 @@ export const siteConfig = {
         {
           question: 'How do I apply?',
           answer:
-            'Use Apply for Recruit Ready to open the central intake form. Applications are reviewed, and qualified applicants are invited to an introductory consultation. A parent or guardian must join that call if the swimmer is under 18.',
+            'Click Apply for Recruit Ready to submit your application. Every application is reviewed for fit, and qualified athletes are invited to an introductory consultation. A parent or guardian must join that call if the swimmer is under 18.',
         },
       ] satisfies FaqItem[],
     },
@@ -551,6 +594,10 @@ export const approvedPriceTokens = [
   '$95',
   '$75',
 ] as const
+
+export function formatDeliverable(item: { benefit: string; detail: string }): string {
+  return `${item.benefit} ${item.detail}`
+}
 
 export function isLiveUrl(url: string): boolean {
   return url.trim().length > 0

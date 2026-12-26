@@ -23,6 +23,7 @@ export function Header() {
           </div>
         ))}
       </div>
+      <p className="credentials-strip">{siteConfig.credentialsStrip}</p>
     </header>
   )
 }

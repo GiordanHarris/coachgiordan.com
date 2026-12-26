@@ -3,7 +3,7 @@ import userEvent from '@testing-library/user-event'
 import { MemoryRouter } from 'react-router-dom'
 import { describe, expect, it } from 'vitest'
 import App from '../src/App'
-import { siteConfig } from '../src/config/siteConfig'
+import { formatDeliverable, siteConfig } from '../src/config/siteConfig'
 
 function renderAt(path: string) {
   return render(
@@ -13,10 +13,47 @@ function renderAt(path: string) {
   )
 }
 
+function getParagraphByFullText(text: string) {
+  return screen.getByText((_, element) => {
+    return element?.tagName === 'P' && element.textContent === text
+  })
+}
+
 describe('routes', () => {
   it('renders the hub offerings tab by default with no dollar figures', () => {
     renderAt('/')
     expect(screen.getByRole('heading', { name: 'GIORDAN HARRIS' })).toBeInTheDocument()
+    expect(screen.getByText('2x Olympian')).toBeInTheDocument()
+    expect(screen.getByText('Swim & Sports Performance Coach')).toBeInTheDocument()
+    expect(screen.getByText('Founder, Gold Medal Performance')).toBeInTheDocument()
+    expect(
+      screen.getByText(
+        'Build skill-based speed, real power, and a smarter path to your next level.',
+      ),
+    ).toBeInTheDocument()
+    expect(
+      screen.getByText(
+        'Individualized swim coaching, strength & conditioning, and college recruiting mentorship built on smart volume, progressive overload, and Olympic-level training principles.',
+      ),
+    ).toBeInTheDocument()
+    expect(screen.queryByText('Elite coaching. Every level. Built around you.')).not.toBeInTheDocument()
+    expect(
+      screen.queryByText(
+        'Individualized swim coaching and strength & conditioning, built on Olympic experience, sports science, and proven training principles.',
+      ),
+    ).not.toBeInTheDocument()
+    expect(screen.getByText('2x')).toBeInTheDocument()
+    expect(screen.getByText('Olympian')).toBeInTheDocument()
+    expect(screen.getByText('9+')).toBeInTheDocument()
+    expect(screen.getByText('years collegiate swim coaching')).toBeInTheDocument()
+    expect(screen.getByText('6+')).toBeInTheDocument()
+    expect(
+      screen.getByText('years collegiate strength & conditioning coaching'),
+    ).toBeInTheDocument()
+    expect(
+      screen.getByText('ASCA Level 3 | ISCA Bronze | NASM | 2025 Sun Conference Coach of the Year'),
+    ).toBeInTheDocument()
+    expect(document.body.textContent).not.toMatch(/\u2014|\u2013/)
     expect(screen.getByRole('img', { name: 'Gold Medal Performance' })).toHaveAttribute(
       'src',
       '/gmp-metallic-logo.png',
@@ -185,8 +222,47 @@ describe('routes', () => {
     expect(screen.getByText('or $450/month for 6 months')).toBeInTheDocument()
     expect(screen.getByRole('heading', { name: 'What is included (6 months)' })).toBeInTheDocument()
     expect(
-      screen.getByText('Swim-specific dryland and strength programming'),
+      screen.getByText(
+        'ASCA Level 3 | ISCA Bronze | NASM | 2025 Sun Conference Coach of the Year',
+      ),
     ).toBeInTheDocument()
+    expect(
+      screen.getByText(
+        'Secure Stripe billing for a 6-month coaching commitment. Enrollment and payment happen only after your introductory consultation and signed coaching agreement.',
+      ),
+    ).toBeInTheDocument()
+    expect(
+      screen.getByText(
+        'Takes 3 minutes. Applications are reviewed personally for fit, and qualified athletes are invited to an introductory consultation (parent or guardian joins if under 18).',
+      ),
+    ).toBeInTheDocument()
+    for (const item of siteConfig.products.recruitReady.deliverables) {
+      expect(getParagraphByFullText(formatDeliverable(item))).toBeInTheDocument()
+      expect(screen.getByText(item.benefit).tagName).toBe('STRONG')
+    }
+    expect(
+      screen.queryByText('Swim-specific dryland and strength programming'),
+    ).not.toBeInTheDocument()
+    expect(screen.getByText('Complete your Recruit Ready application.')).toBeInTheDocument()
+    expect(screen.queryByText('1. Complete your Recruit Ready application.')).not.toBeInTheDocument()
+    expect(screen.queryByText(/central intake form/i)).not.toBeInTheDocument()
+    expect(
+      screen.getByText(
+        'Click Apply for Recruit Ready to submit your application. Every application is reviewed for fit, and qualified athletes are invited to an introductory consultation. A parent or guardian must join that call if the swimmer is under 18.',
+      ),
+    ).toBeInTheDocument()
+    expect(
+      screen.getByRole('heading', {
+        name: 'Ready to train with a plan for college swimming?',
+      }),
+    ).toBeInTheDocument()
+    expect(
+      screen.getByText(
+        'Founding spots are limited to the first 3 athletes or March 31, 2027, whichever comes first. Submit your application for a personal fit review.',
+      ),
+    ).toBeInTheDocument()
+    expect(screen.queryByText(/money-back/i)).not.toBeInTheDocument()
+    expect(document.body.textContent).not.toMatch(/\u2014|\u2013/)
     expect(screen.getByRole('heading', { name: 'Weekly rhythm and communication' })).toBeInTheDocument()
     expect(screen.getByRole('heading', { name: 'Application process' })).toBeInTheDocument()
     expect(
@@ -203,11 +279,10 @@ describe('routes', () => {
     expect(screen.queryByText('Pricing to be confirmed')).not.toBeInTheDocument()
     expect(screen.queryByText('Performance Coaching')).not.toBeInTheDocument()
     expect(screen.queryByText(/One locked 6-month offer/)).not.toBeInTheDocument()
-    expect(screen.getAllByRole('link', { name: 'Apply for Recruit Ready' }).length).toBeGreaterThanOrEqual(2)
-    expect(screen.getAllByRole('link', { name: 'Apply for Recruit Ready' })[0]).toHaveAttribute(
-      'href',
-      siteConfig.links.applyRecruitReady,
-    )
+    expect(screen.getAllByRole('link', { name: 'Apply for Recruit Ready' }).length).toBeGreaterThanOrEqual(3)
+    for (const link of screen.getAllByRole('link', { name: 'Apply for Recruit Ready' })) {
+      expect(link).toHaveAttribute('href', siteConfig.links.applyRecruitReady)
+    }
     expect(screen.getAllByRole('link', { name: 'Back to Hub' })[0]).toHaveAttribute(
       'href',
       '/',
