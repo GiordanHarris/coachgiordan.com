@@ -1,0 +1,499 @@
+export type TabId = 'offerings' | 'about'
+
+export type AthleteGroup = {
+  id: string
+  title: string
+  items: string[]
+}
+
+export type CareerHighlight = {
+  value: string
+  label: string
+  detail: string
+}
+
+export type CaseStudy = {
+  id: string
+  event: string
+  start: string
+  end: string
+  timeframe: string
+  drop: string
+}
+
+export type FaqItem = {
+  question: string
+  answer: string
+}
+
+export const siteConfig = {
+  staging: {
+    banner: 'Development preview. Not published. Pending owner approval.',
+    logoNote:
+      'GMP logo is draft v0.2 pending final logo sign-off. File: GMP_logo-one-colour_white_v0.2.svg.',
+    photoNote: 'Approved coaching portrait is in use in the Hub header.',
+    typographyNote: 'Working type: Oswald Bold and Inter, pending GMP typography sign-off.',
+    accentNote: 'Primary CTA uses locked GMP Gold #C9A32C with Ink text.',
+    pricingNote:
+      'Pricing and offer structures are locked for this unpublished preview. The Main Hub stays price-free.',
+    philosophyNote:
+      'How I Coach uses the approved master handoff philosophy. The Dec 24 live wording is flagged for owner confirmation.',
+    awardNote:
+      'Award title confirmed as Sun Conference Coach of the Year.',
+    recordNote:
+      'Owner confirmed 201 record-breaking performances across D1, D2, NAIA, and NJCAA, including 3 pool records.',
+    schoolNote:
+      'School and club names stay off customer-facing copy except Team Marshall Islands, per the Dec 24 guardrail.',
+    formNote:
+      'All Apply and Request CTAs use the central intake Google Form.',
+  },
+  brand: {
+    name: 'Gold Medal Performance',
+    shortName: 'GMP',
+    logoSrc: '/brand/GMP_logo-one-colour_white_v0.2.svg',
+    logoAlt: 'Gold Medal Performance',
+    logoBlackSrc: '/brand/GMP_logo-one-colour_black_v0.2.svg',
+    scgLogoSrc: '/brand/SCG_logo-horizontal_white_v0.2.svg',
+    avatarSrc: '/brand/GMP_avatar-1080_gold-on-onyx_v0.2.png',
+    monogram: 'GH',
+    photoUrl: '/brand/giordan-headshot.jpg',
+    photoAlt: 'Giordan Harris',
+    personName: 'GIORDAN HARRIS',
+    title: '2x Olympian | Swim & Sports Performance Coach',
+    founder: 'Founder, Gold Medal Performance',
+    promise: 'Elite coaching. Every level. Built around you.',
+    supporting:
+      'Individualized swim coaching and strength & conditioning, built on Olympic experience, sports science, and proven training principles.',
+    slogan: 'Swim faster. Get stronger. Train smarter.',
+  },
+  meta: {
+    hubTitle: 'Gold Medal Performance | Giordan Harris | Swim & Strength Coaching',
+    hubDescription:
+      'Individualized swim coaching and strength & conditioning for swimmers of all levels, led by two-time Olympian Giordan Harris.',
+    recruitReadyTitle: 'Recruit Ready | Gold Medal Performance',
+    recruitReadyDescription:
+      'Individualized swim and strength coaching for club and high school swimmers preparing for collegiate and higher-level competition.',
+    coachingTitle: 'Individualized Swim & Strength Coaching | Gold Medal Performance',
+    coachingDescription:
+      'Personalized virtual swim coaching, swim-specific strength and conditioning, or both, built around the athlete.',
+    videoAnalysisTitle: 'Standalone Video Analysis | Gold Medal Performance',
+    videoAnalysisDescription:
+      'Single-clip swim or lifting technique breakdown with 72-hour turnaround.',
+  },
+  credibility: [
+    { value: '2x', label: 'Olympian' },
+    { value: '9+', label: 'years collegiate swim coaching' },
+    { value: '6+', label: 'years collegiate strength & conditioning coaching' },
+  ],
+  tabs: {
+    offerings: 'Offerings',
+    about: 'About Me',
+  },
+  links: {
+    application:
+      'https://docs.google.com/forms/d/e/1FAIpQLSeU37GWRWIA9LRP9BwnKp15gx3EBmLvEoxobJyiBmxEWYvSmQ/viewform',
+    substack: 'https://coachgiordan.substack.com/',
+    youtube: 'https://www.youtube.com/@coachgiordan',
+    instagramScg: 'https://www.instagram.com/swimcoachgiordan/',
+    instagramGmp: 'https://www.instagram.com/goldmedalperformance/',
+  },
+  handles: {
+    youtube: '@coachgiordan',
+    instagramScg: '@swimcoachgiordan',
+    instagramGmp: '@goldmedalperformance',
+  },
+  offerings: {
+    recruitReady: {
+      badge: 'Featured Program',
+      title: 'RECRUIT READY',
+      description:
+        'Individualized swim and strength coaching for ambitious club and high school swimmers preparing for collegiate and higher-level competition, with mentorship from a former collegiate head coach.',
+      cta: 'Explore Recruit Ready',
+      href: '/recruit-ready',
+    },
+    oneToOne: {
+      title: 'INDIVIDUALIZED 1:1 COACHING',
+      description:
+        'Personalized virtual swim coaching, swim-specific strength and conditioning, or an integrated approach combining both, tailored to your training needs, ability level and goals.',
+      tags: ['Swim', 'Strength', 'Combined'],
+      cta: 'Explore 1:1 Coaching',
+      href: '/coaching',
+    },
+    videoAnalysis: {
+      title: 'STANDALONE VIDEO ANALYSIS',
+      description:
+        'Single-clip swim or lifting technique breakdown with 72-hour turnaround',
+      cta: 'Explore Video Analysis',
+      href: '/video-analysis',
+    },
+    resourcesTitle: 'Free Resources',
+    resources: [
+      {
+        id: 'substack',
+        title: 'Coach Giordan',
+        description:
+          'Evidence-based swimming research, training physiology, strength development and practical coaching insights.',
+        cta: 'Read Coach Giordan',
+        url: 'https://coachgiordan.substack.com/',
+      },
+      {
+        id: 'youtube',
+        title: 'YouTube',
+        description:
+          'Technique analysis, training methods, race strategy and sports performance insights from @coachgiordan.',
+        cta: 'Watch on YouTube',
+        url: 'https://www.youtube.com/@coachgiordan',
+      },
+    ],
+    socialTitle: 'Follow',
+    socials: [
+      {
+        id: 'scg',
+        name: 'Swim Coach Giordan',
+        handle: '@swimcoachgiordan',
+        description: 'Swimming science, training and technique.',
+        url: 'https://www.instagram.com/swimcoachgiordan/',
+      },
+      {
+        id: 'gmp',
+        name: 'Gold Medal Performance',
+        handle: '@goldmedalperformance',
+        description: 'Strength, power and athletic development.',
+        url: 'https://www.instagram.com/goldmedalperformance/',
+      },
+    ],
+  },
+  about: {
+    experience:
+      'Nearly two decades of experience as an Olympic athlete and collegiate and club coach, distilled into individualized training built around you.',
+    bio: "I'm Giordan Harris, a two-time Olympian representing the Marshall Islands, former collegiate head swim coach, international national-team coach, and sports performance coach. I founded Gold Medal Performance to bring an integrated approach to swimming and athletic development, with training built around the athlete, not a one-size-fits-all system.",
+    highlightsTitle: 'Career Highlights',
+    highlights: [
+      {
+        value: '201',
+        label: 'Record-Breaking Performances',
+        detail:
+          '201 record-breaking performances across D1, D2, NAIA, and NJCAA, including 3 pool records.',
+      },
+      {
+        value: '96%+',
+        label: 'Athlete Retention',
+        detail:
+          '96.9% and 97.4% retention across the last 2 college seasons.',
+      },
+      {
+        value: '10+',
+        label: 'Consecutive Semesters',
+        detail:
+          'CSCAA Scholar All-America team recognition across 10+ straight semesters.',
+      },
+      {
+        value: '2025',
+        label: 'Sun Conference Coach of the Year',
+        detail: 'Sun Conference Coach of the Year.',
+      },
+    ] satisfies CareerHighlight[],
+    athletesTitle: 'Athlete Results & Achievements',
+    athletesIntro:
+      'Athletes coached and worked with. Some athletes may appear in more than one category. Counts do not claim sole responsibility for every result.',
+    athleteGroups: [
+      {
+        id: 'international',
+        title: 'International & National',
+        items: [
+          '1x Tokyo 2020 Olympic athlete',
+          '1x Paris 2024 Olympic athlete',
+          '1x 2018 FINA World Championships athlete',
+          '1x 2022 FINA World Junior Championships qualifier',
+          '1x 2022 Pan Am Age Group Championships qualifier',
+          '2x U.S. Olympic Trials qualifiers',
+          '3x U.S. Open qualifiers',
+          '1x Canadian Olympic Trials qualifier',
+          '13x Futures qualifiers',
+          '5x Winter Juniors qualifiers',
+          '2x NCSA qualifiers',
+        ],
+      },
+      {
+        id: 'collegiate',
+        title: 'Collegiate & High School',
+        items: [
+          '1x NCAA D2 National Qualifier',
+          '5x NAIA All-Americans',
+          '1x Sun Conference Champion',
+          '5x NAIA Champions of Character awards',
+          '2x NJCAA National Champion',
+          '1x NJCAA National Runner-Up',
+          '1x NJCAA National Bronze Medalist',
+          '13x NJCAA All-Americans',
+          '2x Scholastic All-American honors',
+          '2x MSHSAA (MO) State Champions',
+          '1x MSHSAA (MO) Record Holder',
+        ],
+      },
+    ] satisfies AthleteGroup[],
+    caseStudiesTitle: 'Athlete Development Case Studies',
+    caseStudiesIntro:
+      'Verified, anonymized athlete development results.',
+    caseStudies: [
+      {
+        id: '100-breaststroke-female',
+        event: '100 Breaststroke (Female)',
+        start: '1:07.43',
+        end: '1:02.73',
+        timeframe: '2 seasons',
+        drop: '4.70-second drop',
+      },
+      {
+        id: '500-freestyle-male',
+        event: '500 Freestyle (Male)',
+        start: '4:44.06',
+        end: '4:35.16',
+        timeframe: '1 season of swim and strength training',
+        drop: '8.90-second drop',
+      },
+      {
+        id: '100-breaststroke-male',
+        event: '100 Breaststroke (Male)',
+        start: '57.82',
+        end: '54.17',
+        timeframe: '3 seasons',
+        drop: '3.65-second drop',
+      },
+    ] satisfies CaseStudy[],
+    philosophyTitle: 'How I Coach',
+    philosophyAnchor: 'Science-based. Not science-bound.',
+    philosophyBody: [
+      'I combine technical skill development, targeted energy-system training, progressive overload, and individualized periodization in the pool and weight room.',
+      "The goal is not simply to train harder or accumulate more volume. It's to create the right adaptations at the right time, based on the individual athlete and their goals.",
+    ],
+    trainingAnchor: 'Every yard and every rep should serve a purpose.',
+    trainingLines: [
+      "We don't chase volume.",
+      'No mindless yardage. No sprint-only shortcuts.',
+      'We train for adaptation, not exhaustion.',
+    ],
+    credentialsTitle: 'Credentials',
+    credentials: [
+      '2x Olympian, Team Marshall Islands (London 2012, Rio 2016)',
+      'Head Coach, Team Marshall Islands, 2024 World Aquatics Long Course Championships',
+      'Assistant National Team Coach, Team Marshall Islands, 2018 FINA Short Course World Championships',
+      '2025 Sun Conference Coach of the Year',
+      '9+ years collegiate swim coaching',
+      '6+ years collegiate strength and conditioning coaching',
+    ],
+    ctaLead: 'Ready to explore coaching built around you?',
+    ctaOfferings: 'View Offerings',
+    ctaRecruitReady: 'Explore Recruit Ready',
+    ctaCoaching: 'Explore 1:1 Coaching',
+  },
+  products: {
+    applyRecruitReady: 'Apply for Recruit Ready',
+    applyCoaching: 'Apply for 1:1 Coaching',
+    requestVideoAnalysis: 'Request Video Analysis',
+    returnHub: 'Back to Hub',
+    returnAbout: 'About Me',
+    siblingRecruitReady: 'Recruit Ready',
+    siblingCoaching: 'Individualized 1:1 Coaching',
+    siblingVideoAnalysis: 'Video Analysis',
+    process: [
+      'Submit the central intake form.',
+      'Applications are reviewed for fit.',
+      'Qualified applicants are invited to an introductory consultation.',
+      'Enrollment follows the published offer after the consultation and agreement.',
+      'Onboarding begins after enrollment.',
+    ],
+    recruitReady: {
+      title: 'RECRUIT READY',
+      audience:
+        'For ambitious club and high school swimmers preparing for collegiate and higher-level competition.',
+      purpose:
+        'One locked 6-month offer: individualized swim and strength coaching with college recruiting mentorship.',
+      whoFor: [
+        'Club and high school swimmers preparing for collegiate competition.',
+        'Swimmers preparing for higher-level or international competition.',
+        'Athletes who want individualized swim and strength work, plus college recruiting mentorship.',
+      ],
+      whoNot: [
+        'Swimmers who want a recruiting agency to contact schools, negotiate scholarships, or promise placement.',
+        'Athletes whose main goal is general improvement without a collegiate or higher-level focus. Individualized 1:1 Coaching may be a better fit.',
+      ],
+      offerTitle: '6-month offer',
+      founding: {
+        name: 'Founding Rate',
+        window: 'First 3 athletes or March 31, 2027, whichever comes first.',
+        upfront: '$1,800 upfront',
+        upfrontNote: '$300/mo equivalent',
+        monthly: '$350/month for 6 months',
+      },
+      standard: {
+        name: 'Standard Rate',
+        window: 'After the 3 founding spots.',
+        upfront: '$2,400 upfront',
+        monthly: '$450/month for 6 months',
+      },
+      deliverablesTitle: 'Locked deliverables (6 months)',
+      deliverables: [
+        'Swim-specific dryland and strength programming',
+        'Mobility and recovery protocols',
+        'Swim add-ons built to work alongside club practice (does not replace your club coach)',
+        'Swim technique video review and S&C technique video review (72-hour turnaround)',
+        'College recruiting mentorship (target school list, recruiting timeline, how to present yourself and communicate with college coaches; athlete remains the voice)',
+        'International swimmer US recruiting path guidance (official eligibility and visa rules directed to official sources)',
+      ],
+      rhythmTitle: 'Weekly rhythm and communication',
+      rhythm: [
+        'Workouts delivered Sunday by 6:00 PM ET.',
+        'Friday check-in with Sunday adjustments.',
+        '24-hour weekday and 48-hour weekend replies in one dedicated channel.',
+      ],
+      guardrailsTitle: 'Required guardrails',
+      guardrails: [
+        'Recruit Ready prepares a swimmer for college recruiting. It does not promise a roster spot or a scholarship.',
+        'Parent or guardian must join the introductory call if the swimmer is under 18.',
+        'Recruit Ready is explicitly not a recruiting agency.',
+      ],
+      results:
+        'Verified, anonymized athlete development results are listed below and on the About Me tab. No testimonials are published in this preview.',
+      faqs: [
+        {
+          question: 'Does Recruit Ready guarantee that I will be recruited?',
+          answer:
+            'No. Recruit Ready prepares a swimmer for college recruiting. It does not promise a roster spot or a scholarship.',
+        },
+        {
+          question: 'Is Recruit Ready a recruiting agency?',
+          answer:
+            'No. Recruit Ready is athlete development. It does not recruit athletes for schools, negotiate scholarships, or contact coaches on an athlete\'s behalf. The athlete remains the voice.',
+        },
+        {
+          question: 'Does this replace my club coach?',
+          answer:
+            'No. Swim add-ons are built to work alongside club practice and do not replace your club coach.',
+        },
+        {
+          question: 'How do I apply?',
+          answer:
+            'Use Apply for Recruit Ready to open the central intake form. Applications are reviewed, and qualified applicants are invited to an introductory consultation. A parent or guardian must join that call if the swimmer is under 18.',
+        },
+      ] satisfies FaqItem[],
+    },
+    coaching: {
+      title: 'INDIVIDUALIZED 1:1 COACHING',
+      audience:
+        'For swimmers at varied ability and competitive levels who want individualized swim coaching, strength and conditioning, or both.',
+      purpose:
+        'Personalized virtual coaching tailored to training needs, ability level, and goals, including athletes who are not pursuing recruitment.',
+      whoFor: [
+        'Swimmers seeking specific improvement in swim training.',
+        'Athletes who want swim-specific strength and conditioning.',
+        'Athletes who want an integrated pool and weight-room approach.',
+        'Swimmers whose goals are not centered on collegiate recruitment.',
+      ],
+      whoNot: [
+        'Athletes whose main objective is collegiate or higher-level preparation with mentorship on collegiate expectations. Recruit Ready may be a better fit.',
+      ],
+      pricingTitle: 'Published monthly pricing',
+      pathways: [
+        {
+          name: 'Swim Only 1:1',
+          price: '$225/month',
+          detail: 'Personalized virtual swim coaching built around the athlete.',
+        },
+        {
+          name: 'Strength & Conditioning Only 1:1',
+          price: '$225/month',
+          detail: 'Swim-specific strength and conditioning built around the athlete.',
+        },
+        {
+          name: 'Combined 1:1 (Swim + S&C)',
+          price: '$300/month',
+          detail: 'An integrated approach combining swim coaching with strength and conditioning.',
+        },
+      ],
+      includedTitle: 'Included across pathways',
+      included: [
+        'Custom weekly programming delivered Sunday by 6:00 PM ET.',
+        'Friday check-in with Sunday adjustments.',
+        '72-hour technique video review for the selected track(s).',
+        '1-channel messaging with 24-hour weekday and 48-hour weekend replies.',
+        'Built to complement existing team or club training.',
+      ],
+      exclusion:
+        'Does not include college recruiting mentorship. Recruit Ready covers recruiting mentorship.',
+      results:
+        'Verified, anonymized athlete development results are listed below and on the About Me tab. No testimonials are published in this preview.',
+      faqs: [
+        {
+          question: 'What is the difference between Swim, Strength, and Combined?',
+          answer:
+            'Swim Only 1:1 is $225/month. Strength & Conditioning Only 1:1 is $225/month. Combined 1:1 (Swim + S&C) is $300/month.',
+        },
+        {
+          question: 'Is this the same as Recruit Ready?',
+          answer:
+            'No. Individualized 1:1 Coaching is broader and is not recruitment-focused. Recruit Ready is the 6-month program for swimmers preparing for collegiate or higher-level competition, and it covers recruiting mentorship.',
+        },
+        {
+          question: 'Can I keep training with my team coach?',
+          answer:
+            'Yes. 1:1 Coaching is built to complement existing team or club training.',
+        },
+        {
+          question: 'How do I apply?',
+          answer:
+            'Use Apply for 1:1 Coaching to open the central intake form. Applications are reviewed, and qualified applicants are invited to an introductory consultation.',
+        },
+      ] satisfies FaqItem[],
+    },
+    videoAnalysis: {
+      title: 'STANDALONE VIDEO ANALYSIS',
+      purpose:
+        'Single-clip swim or lifting technique breakdown with 72-hour turnaround.',
+      founding: {
+        name: 'Founding Beta',
+        price: '$50 per clip',
+        window: 'First 5 clips or January 15, 2027, whichever comes first.',
+      },
+      regularTitle: 'Regular Pricing',
+      regular: [
+        { name: 'Swim/race analysis', price: '$95' },
+        { name: 'Lifting/strength technique analysis', price: '$75' },
+      ],
+      includesTitle: 'What you get',
+      includes: [
+        '1 video clip under 2 minutes.',
+        'Detailed coaching breakdown with 72-hour turnaround.',
+        '100% of the $50 fee credited toward Recruit Ready if you enroll within 14 days.',
+      ],
+    },
+  },
+  footer: {
+    owner: 'Gold Medal Performance',
+    slogan: 'Swim faster. Get stronger. Train smarter.',
+  },
+  futureProducts: {
+    enabled: false,
+  },
+} as const
+
+export const preservedAthleteEntries = siteConfig.about.athleteGroups.flatMap(
+  (group) => group.items,
+)
+
+export const approvedPriceTokens = [
+  '$1,800',
+  '$300/mo',
+  '$350/month',
+  '$2,400',
+  '$450/month',
+  '$225/month',
+  '$300/month',
+  '$50',
+  '$95',
+  '$75',
+] as const
+
+export function isLiveUrl(url: string): boolean {
+  return url.trim().length > 0
+}
