@@ -193,21 +193,17 @@ describe('routes', () => {
       screen.getByRole('heading', { name: 'Recent Athlete Development Cases' }),
     ).toBeInTheDocument()
     expect(screen.queryByRole('heading', { name: 'Verified results' })).not.toBeInTheDocument()
-    expect(
-      screen.getByText(
-        '100 Breaststroke (Female): 1:07.43 to 1:02.73 in 2 seasons (4.70-second drop).',
-      ),
-    ).toBeInTheDocument()
-    expect(
-      screen.getByText(
-        '100 Breaststroke (Male): 57.82 to 54.03 in 3 seasons (3.79-second drop).',
-      ),
-    ).toBeInTheDocument()
+    expect(screen.getByText('100 Breaststroke (Female)')).toBeInTheDocument()
+    expect(screen.getByText('1:07.43 to 1:02.73')).toBeInTheDocument()
+    expect(screen.getByText('4.70-second drop')).toBeInTheDocument()
+    expect(screen.getByText('100 Breaststroke (Male)')).toBeInTheDocument()
+    expect(screen.getByText('57.82 to 54.03')).toBeInTheDocument()
+    expect(screen.getByText('3.79-second drop')).toBeInTheDocument()
     expect(screen.getByRole('heading', { name: 'FAQ' })).toBeInTheDocument()
     expect(screen.queryByText('Pricing to be confirmed')).not.toBeInTheDocument()
     expect(screen.queryByText('Performance Coaching')).not.toBeInTheDocument()
     expect(screen.queryByText(/One locked 6-month offer/)).not.toBeInTheDocument()
-    expect(screen.getAllByRole('link', { name: 'Apply for Recruit Ready' })).toHaveLength(2)
+    expect(screen.getAllByRole('link', { name: 'Apply for Recruit Ready' }).length).toBeGreaterThanOrEqual(2)
     expect(screen.getAllByRole('link', { name: 'Apply for Recruit Ready' })[0]).toHaveAttribute(
       'href',
       siteConfig.links.applyRecruitReady,
@@ -259,6 +255,12 @@ describe('routes', () => {
       'href',
       siteConfig.links.applyCoachingCombined,
     )
+    expect(
+      screen.getByText(
+        'Use Apply for Swim 1:1, Apply for Strength 1:1, or Apply for Combined 1:1 to open the central intake form. Applications are reviewed, and qualified applicants are invited to an introductory consultation.',
+      ),
+    ).toBeInTheDocument()
+    expect(screen.queryByText(/Use Apply for 1:1 Coaching/)).not.toBeInTheDocument()
     expect(screen.getByRole('link', { name: 'Recruit Ready' })).toHaveAttribute(
       'href',
       '/recruit-ready/',

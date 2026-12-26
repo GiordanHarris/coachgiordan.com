@@ -1,7 +1,7 @@
 import { chromium } from 'playwright'
 
 const BASE = process.env.PREVIEW_URL ?? 'http://127.0.0.1:4173'
-const WIDTHS = [320, 360, 390, 1280]
+const WIDTHS = [320, 360, 390, 768, 1280, 1440]
 const VIEWS = [
   { name: 'offerings', path: '/' },
   { name: 'about', path: '/?tab=about' },

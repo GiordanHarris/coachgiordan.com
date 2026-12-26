@@ -31,29 +31,31 @@ export function About({ expandAll = false }: AboutProps) {
       id="panel-about"
       aria-labelledby="tab-about"
     >
-      <section>
-        <p className="size-body">{about.experience}</p>
-        <p className="size-body" style={{ marginTop: '0.85rem' }}>
-          {about.bio}
-        </p>
-      </section>
+      <div className="about-intro-grid">
+        <section>
+          <p className="size-body">{about.experience}</p>
+          <p className="size-body" style={{ marginTop: '0.85rem' }}>
+            {about.bio}
+          </p>
+        </section>
 
-      <section>
-        <h2 className="display size-heading">{about.highlightsTitle}</h2>
-        <div className="highlight-grid" style={{ marginTop: '0.9rem' }}>
-          {about.highlights.map((item) => (
-            <article className="card" key={item.label}>
-              <p className="display size-heading">{item.value}</p>
-              <p className="size-label" style={{ marginTop: '0.35rem' }}>
-                {item.label}
-              </p>
-              <p className="size-label quiet" style={{ marginTop: '0.45rem' }}>
-                {item.detail}
-              </p>
-            </article>
-          ))}
-        </div>
-      </section>
+        <section>
+          <h2 className="display size-heading">{about.highlightsTitle}</h2>
+          <div className="highlight-grid" style={{ marginTop: '0.9rem' }}>
+            {about.highlights.map((item) => (
+              <article className="card" key={item.label}>
+                <p className="display size-heading">{item.value}</p>
+                <p className="size-label" style={{ marginTop: '0.35rem' }}>
+                  {item.label}
+                </p>
+                <p className="size-label quiet" style={{ marginTop: '0.45rem' }}>
+                  {item.detail}
+                </p>
+              </article>
+            ))}
+          </div>
+        </section>
+      </div>
 
       <section>
         <h2 className="display size-heading">{about.athletesTitle}</h2>
@@ -102,11 +104,11 @@ export function About({ expandAll = false }: AboutProps) {
           </p>
         ) : null}
         <div
-          className="section-stack"
-          style={{ gap: '0.75rem', marginTop: about.caseStudiesIntro ? 0 : '0.9rem' }}
+          className="case-grid"
+          style={{ marginTop: about.caseStudiesIntro ? 0 : '0.9rem' }}
         >
           {about.caseStudies.map((study) => (
-            <article className="card" key={study.id}>
+            <article className="card case-card" key={study.id}>
               <p className="display size-heading">{study.event}</p>
               <p className="size-body" style={{ marginTop: '0.55rem' }}>
                 {study.start} to {study.end}
