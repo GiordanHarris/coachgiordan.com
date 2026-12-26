@@ -49,6 +49,30 @@ function CoachingApplyCard() {
   )
 }
 
+function CaseStudyCards() {
+  return (
+    <div className="case-grid" style={{ marginTop: '0.85rem' }}>
+      {siteConfig.about.caseStudies.map((study) => (
+        <article className="case-card" key={study.id}>
+          <p className="display size-heading">{study.event}</p>
+          <p className="size-body" style={{ marginTop: '0.55rem' }}>
+            {study.start} to {study.end}
+          </p>
+          <p className="size-label muted" style={{ marginTop: '0.4rem' }}>
+            {study.timeframe}
+          </p>
+          <p
+            className="size-label"
+            style={{ color: 'var(--white)', fontWeight: 600, marginTop: '0.4rem' }}
+          >
+            {study.drop}
+          </p>
+        </article>
+      ))}
+    </div>
+  )
+}
+
 export function ProductPage({ kind }: ProductPageProps) {
   const isRecruitReady = kind === 'recruitReady'
   const applyLabel = siteConfig.products.applyRecruitReady
@@ -95,36 +119,38 @@ export function ProductPage({ kind }: ProductPageProps) {
             <h2 className="display size-heading">
               {siteConfig.products.recruitReady.guardrailsTitle}
             </h2>
-            <ul className="size-body" style={{ margin: '0.75rem 0 0', paddingLeft: '1.1rem' }}>
+            <div className="limit-strip" style={{ marginTop: '0.85rem' }}>
               {siteConfig.products.recruitReady.guardrails.map((item) => (
-                <li key={item} style={{ marginBottom: '0.4rem' }}>
+                <article className="limit-item" key={item}>
+                  <p className="size-body">{item}</p>
+                </article>
+              ))}
+            </div>
+          </section>
+        ) : null}
+
+        <div className="split-grid">
+          <section className="card">
+            <h2 className="display size-heading">Who it is for</h2>
+            <ul className="size-body muted" style={{ margin: '0.75rem 0 0', paddingLeft: '1.1rem' }}>
+              {product.whoFor.map((item) => (
+                <li key={item} style={{ marginBottom: '0.35rem' }}>
                   {item}
                 </li>
               ))}
             </ul>
           </section>
-        ) : null}
-
-        <section className="card">
-          <h2 className="display size-heading">Who it is for</h2>
-          <ul className="size-body muted" style={{ margin: '0.75rem 0 0', paddingLeft: '1.1rem' }}>
-            {product.whoFor.map((item) => (
-              <li key={item} style={{ marginBottom: '0.35rem' }}>
-                {item}
-              </li>
-            ))}
-          </ul>
-          <h3 className="display size-heading" style={{ marginTop: '0.9rem' }}>
-            Who may not need it
-          </h3>
-          <ul className="size-body muted" style={{ margin: '0.75rem 0 0', paddingLeft: '1.1rem' }}>
-            {product.whoNot.map((item) => (
-              <li key={item} style={{ marginBottom: '0.35rem' }}>
-                {item}
-              </li>
-            ))}
-          </ul>
-        </section>
+          <section className="card">
+            <h2 className="display size-heading">Who may not need it</h2>
+            <ul className="size-body muted" style={{ margin: '0.75rem 0 0', paddingLeft: '1.1rem' }}>
+              {product.whoNot.map((item) => (
+                <li key={item} style={{ marginBottom: '0.35rem' }}>
+                  {item}
+                </li>
+              ))}
+            </ul>
+          </section>
+        </div>
 
         {isRecruitReady ? <RecruitReadyPricing /> : <CoachingPricing />}
 
@@ -137,28 +163,11 @@ export function ProductPage({ kind }: ProductPageProps) {
         {isRecruitReady ? <RecruitReadyDetails /> : <CoachingDetails />}
 
         <section className="card">
-          <h2 className="display size-heading">Application process</h2>
-          <ol className="size-body muted" style={{ margin: '0.75rem 0 0', paddingLeft: '1.2rem' }}>
-            {siteConfig.products.process.map((step) => (
-              <li key={step} style={{ marginBottom: '0.35rem' }}>
-                {step}
-              </li>
-            ))}
-          </ol>
-        </section>
-
-        <section className="card">
           <h2 className="display size-heading">Recent Athlete Development Cases</h2>
           <p className="size-body muted" style={{ marginTop: '0.65rem' }}>
             {product.results}
           </p>
-          <ul className="size-body muted" style={{ margin: '0.75rem 0 0', paddingLeft: '1.1rem' }}>
-            {siteConfig.about.caseStudies.map((study) => (
-              <li key={study.id} style={{ marginBottom: '0.4rem' }}>
-                {study.event}: {study.start} to {study.end} in {study.timeframe} ({study.drop}).
-              </li>
-            ))}
-          </ul>
+          <CaseStudyCards />
           <p style={{ marginTop: '0.75rem' }}>
             <Link className="size-body" to="/?tab=about">
               View About Me
@@ -168,7 +177,7 @@ export function ProductPage({ kind }: ProductPageProps) {
 
         <section className="card">
           <h2 className="display size-heading">FAQ</h2>
-          <div className="card-stack" style={{ marginTop: '0.75rem' }}>
+          <div className="faq-grid" style={{ marginTop: '0.75rem' }}>
             {product.faqs.map((faq) => (
               <article key={faq.question}>
                 <h3 className="size-body">{faq.question}</h3>
@@ -240,6 +249,11 @@ function RecruitReadyPricing() {
           </p>
         </article>
       </div>
+      <div className="cta-bar">
+        <Link className="btn btn-primary" to={siteConfig.links.applyRecruitReady}>
+          {siteConfig.products.applyRecruitReady}
+        </Link>
+      </div>
     </section>
   )
 }
@@ -251,25 +265,38 @@ function RecruitReadyDetails() {
     <>
       <section className="card">
         <h2 className="display size-heading">{offer.deliverablesTitle}</h2>
-        <ul className="size-body muted" style={{ margin: '0.75rem 0 0', paddingLeft: '1.1rem' }}>
+        <div className="deliverable-grid" style={{ marginTop: '0.85rem' }}>
           {offer.deliverables.map((item) => (
-            <li key={item} style={{ marginBottom: '0.35rem' }}>
-              {item}
-            </li>
+            <article className="deliverable-card" key={item}>
+              <p className="size-body muted">{item}</p>
+            </article>
           ))}
-        </ul>
+        </div>
       </section>
 
-      <section className="card">
-        <h2 className="display size-heading">{offer.rhythmTitle}</h2>
-        <ul className="size-body muted" style={{ margin: '0.75rem 0 0', paddingLeft: '1.1rem' }}>
-          {offer.rhythm.map((item) => (
-            <li key={item} style={{ marginBottom: '0.35rem' }}>
-              {item}
-            </li>
-          ))}
-        </ul>
-      </section>
+      <div className="split-grid">
+        <section className="card">
+          <h2 className="display size-heading">{offer.rhythmTitle}</h2>
+          <ul className="size-body muted" style={{ margin: '0.75rem 0 0', paddingLeft: '1.1rem' }}>
+            {offer.rhythm.map((item) => (
+              <li key={item} style={{ marginBottom: '0.35rem' }}>
+                {item}
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <section className="card">
+          <h2 className="display size-heading">Application process</h2>
+          <ol className="size-body muted" style={{ margin: '0.75rem 0 0', paddingLeft: '1.2rem' }}>
+            {siteConfig.products.process.map((step) => (
+              <li key={step} style={{ marginBottom: '0.35rem' }}>
+                {step}
+              </li>
+            ))}
+          </ol>
+        </section>
+      </div>
     </>
   )
 }
@@ -280,9 +307,9 @@ function CoachingPricing() {
   return (
     <section className="card">
       <h2 className="display size-heading">{offer.pricingTitle}</h2>
-      <div className="card-stack" style={{ marginTop: '0.8rem' }}>
+      <div className="tier-grid" style={{ marginTop: '0.8rem' }}>
         {offer.pathways.map((pathway) => (
-          <article className="price-card" key={pathway.name}>
+          <article className="price-card tier-card" key={pathway.name}>
             <p className="display size-heading">{pathway.name}</p>
             <p className="size-body" style={{ marginTop: '0.4rem' }}>
               {pathway.price}
@@ -290,7 +317,7 @@ function CoachingPricing() {
             <p className="size-body muted" style={{ marginTop: '0.3rem' }}>
               {pathway.detail}
             </p>
-            <p style={{ marginTop: '0.75rem' }}>
+            <p className="tier-cta">
               <Link className="btn btn-primary" to={pathway.applyHref}>
                 {pathway.applyLabel}
               </Link>
@@ -306,18 +333,31 @@ function CoachingDetails() {
   const offer = siteConfig.products.coaching
 
   return (
-    <section className="card">
-      <h2 className="display size-heading">{offer.includedTitle}</h2>
-      <ul className="size-body muted" style={{ margin: '0.75rem 0 0', paddingLeft: '1.1rem' }}>
-        {offer.included.map((item) => (
-          <li key={item} style={{ marginBottom: '0.35rem' }}>
-            {item}
-          </li>
-        ))}
-      </ul>
-      <p className="size-body" style={{ marginTop: '0.75rem' }}>
-        {offer.exclusion}
-      </p>
-    </section>
+    <div className="split-grid">
+      <section className="card">
+        <h2 className="display size-heading">{offer.includedTitle}</h2>
+        <ul className="size-body muted" style={{ margin: '0.75rem 0 0', paddingLeft: '1.1rem' }}>
+          {offer.included.map((item) => (
+            <li key={item} style={{ marginBottom: '0.35rem' }}>
+              {item}
+            </li>
+          ))}
+        </ul>
+        <p className="size-body" style={{ marginTop: '0.75rem' }}>
+          {offer.exclusion}
+        </p>
+      </section>
+
+      <section className="card">
+        <h2 className="display size-heading">Application process</h2>
+        <ol className="size-body muted" style={{ margin: '0.75rem 0 0', paddingLeft: '1.2rem' }}>
+          {siteConfig.products.process.map((step) => (
+            <li key={step} style={{ marginBottom: '0.35rem' }}>
+              {step}
+            </li>
+          ))}
+        </ol>
+      </section>
+    </div>
   )
 }

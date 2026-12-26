@@ -181,7 +181,7 @@ export function ApplyPage() {
         description={siteConfig.meta.applyDescription}
         path="/apply/"
       />
-      <main className="page-shell apply-stack">
+      <main className="page-shell page-shell-apply apply-stack">
         <div className="product-intro">
           <p>
             <Link className="size-label muted" to="/">
@@ -224,7 +224,14 @@ export function ApplyPage() {
                     update('offer', event.target.value as OfferLabel | '')
                   }
                   aria-invalid={Boolean(errors.offer)}
-                  aria-describedby={errors.offer ? 'offer-error' : undefined}
+                  aria-describedby={
+                    [
+                      form.offer ? 'offer-selected-full' : '',
+                      errors.offer ? 'offer-error' : '',
+                    ]
+                      .filter(Boolean)
+                      .join(' ') || undefined
+                  }
                 >
                   <option value="">Select an offer</option>
                   {INTAKE_OFFERS.map((offer) => (
@@ -233,6 +240,11 @@ export function ApplyPage() {
                     </option>
                   ))}
                 </select>
+                {form.offer ? (
+                  <p className="size-body muted offer-selected-full" id="offer-selected-full">
+                    {form.offer}
+                  </p>
+                ) : null}
                 {errors.offer ? (
                   <p className="field-error" id="offer-error">
                     {errors.offer}
@@ -240,44 +252,46 @@ export function ApplyPage() {
                 ) : null}
               </div>
 
-              <div className="field">
-                <label htmlFor="name">Full Name</label>
-                <input
-                  id="name"
-                  name="name"
-                  type="text"
-                  autoComplete="name"
-                  required
-                  value={form.name}
-                  onChange={(event) => update('name', event.target.value)}
-                  aria-invalid={Boolean(errors.name)}
-                  aria-describedby={errors.name ? 'name-error' : undefined}
-                />
-                {errors.name ? (
-                  <p className="field-error" id="name-error">
-                    {errors.name}
-                  </p>
-                ) : null}
-              </div>
+              <div className="field-row">
+                <div className="field">
+                  <label htmlFor="name">Full Name</label>
+                  <input
+                    id="name"
+                    name="name"
+                    type="text"
+                    autoComplete="name"
+                    required
+                    value={form.name}
+                    onChange={(event) => update('name', event.target.value)}
+                    aria-invalid={Boolean(errors.name)}
+                    aria-describedby={errors.name ? 'name-error' : undefined}
+                  />
+                  {errors.name ? (
+                    <p className="field-error" id="name-error">
+                      {errors.name}
+                    </p>
+                  ) : null}
+                </div>
 
-              <div className="field">
-                <label htmlFor="email">Email</label>
-                <input
-                  id="email"
-                  name="email"
-                  type="email"
-                  autoComplete="email"
-                  required
-                  value={form.email}
-                  onChange={(event) => update('email', event.target.value)}
-                  aria-invalid={Boolean(errors.email)}
-                  aria-describedby={errors.email ? 'email-error' : undefined}
-                />
-                {errors.email ? (
-                  <p className="field-error" id="email-error">
-                    {errors.email}
-                  </p>
-                ) : null}
+                <div className="field">
+                  <label htmlFor="email">Email</label>
+                  <input
+                    id="email"
+                    name="email"
+                    type="email"
+                    autoComplete="email"
+                    required
+                    value={form.email}
+                    onChange={(event) => update('email', event.target.value)}
+                    aria-invalid={Boolean(errors.email)}
+                    aria-describedby={errors.email ? 'email-error' : undefined}
+                  />
+                  {errors.email ? (
+                    <p className="field-error" id="email-error">
+                      {errors.email}
+                    </p>
+                  ) : null}
+                </div>
               </div>
 
               <div className="field">

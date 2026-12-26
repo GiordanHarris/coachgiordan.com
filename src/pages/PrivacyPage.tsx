@@ -15,7 +15,7 @@ export function PrivacyPage() {
         description={siteConfig.meta.privacyDescription}
         path="/privacy/"
       />
-      <main className="page-shell privacy-stack">
+      <main className="page-shell page-shell-privacy privacy-stack">
         <div className="product-intro">
           <p>
             <Link className="size-label muted" to="/">

@@ -33,6 +33,7 @@ describe('apply intake form', () => {
     ({ slug, label }) => {
       renderAt(`/apply/?offer=${slug}`)
       expect(screen.getByLabelText('Offer Selected')).toHaveValue(label)
+      expect(screen.getByText(label, { selector: '#offer-selected-full' })).toBeInTheDocument()
     },
   )
 

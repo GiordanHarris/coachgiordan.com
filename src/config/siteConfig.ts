@@ -447,7 +447,7 @@ export const siteConfig = {
         {
           question: 'How do I apply?',
           answer:
-            'Use Apply for 1:1 Coaching to open the central intake form. Applications are reviewed, and qualified applicants are invited to an introductory consultation.',
+            'Use Apply for Swim 1:1, Apply for Strength 1:1, or Apply for Combined 1:1 to open the central intake form. Applications are reviewed, and qualified applicants are invited to an introductory consultation.',
         },
       ] satisfies FaqItem[],
     },

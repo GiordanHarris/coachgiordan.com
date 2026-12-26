@@ -3,7 +3,12 @@ import { siteConfig } from '../config/siteConfig'
 import { DisplayText } from './DisplayText'
 
 export function Offerings() {
-  const { offerings, brand } = siteConfig
+  const { offerings, brand, products } = siteConfig
+  const recruitHighlights = [
+    products.recruitReady.purpose,
+    products.recruitReady.deliverables[0],
+    products.recruitReady.deliverables[4],
+  ]
 
   return (
     <div
@@ -17,54 +22,73 @@ export function Offerings() {
       </p>
 
       <article className="card card-featured">
-        <span className="badge">{offerings.recruitReady.badge}</span>
-        <DisplayText
-          as="h2"
-          text={offerings.recruitReady.title}
-          className="size-heading"
-        />
-        <p className="size-body muted featured-copy">
-          {offerings.recruitReady.description}
-        </p>
-        <Link className="btn btn-primary" to={offerings.recruitReady.href}>
-          {offerings.recruitReady.cta}
-        </Link>
-      </article>
-
-      <article className="card">
-        <DisplayText as="h2" text={offerings.oneToOne.title} className="size-heading" />
-        <p className="size-body muted" style={{ margin: '0.75rem 0' }}>
-          {offerings.oneToOne.description}
-        </p>
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.45rem', marginBottom: '1rem' }}>
-          {offerings.oneToOne.tags.map((tag) => (
-            <span className="tag" key={tag}>
-              {tag}
-            </span>
-          ))}
+        <div className="featured-split">
+          <div>
+            <span className="badge">{offerings.recruitReady.badge}</span>
+            <DisplayText
+              as="h2"
+              text={offerings.recruitReady.title}
+              className="size-heading"
+            />
+            <p className="size-body muted featured-copy">
+              {offerings.recruitReady.description}
+            </p>
+          </div>
+          <div className="featured-actions">
+            <Link className="btn btn-primary" to={offerings.recruitReady.href}>
+              {offerings.recruitReady.cta}
+            </Link>
+            <ul className="size-body muted featured-highlights">
+              {recruitHighlights.map((item) => (
+                <li key={item} style={{ marginBottom: '0.4rem' }}>
+                  {item}
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
-        <Link className="btn btn-secondary" to={offerings.oneToOne.href}>
-          {offerings.oneToOne.cta}
-        </Link>
       </article>
 
-      <article className="card">
-        <DisplayText
-          as="h2"
-          text={offerings.videoAnalysis.title}
-          className="size-heading"
-        />
-        <p className="size-body muted" style={{ margin: '0.75rem 0 1rem' }}>
-          {offerings.videoAnalysis.description}
-        </p>
-        <Link className="btn btn-secondary" to={offerings.videoAnalysis.href}>
-          {offerings.videoAnalysis.cta}
-        </Link>
-      </article>
+      <div className="offer-grid">
+        <article className="card offer-card">
+          <DisplayText as="h2" text={offerings.oneToOne.title} className="size-heading" />
+          <p className="size-body muted" style={{ margin: '0.75rem 0' }}>
+            {offerings.oneToOne.description}
+          </p>
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.45rem', marginBottom: '1rem' }}>
+            {offerings.oneToOne.tags.map((tag) => (
+              <span className="tag" key={tag}>
+                {tag}
+              </span>
+            ))}
+          </div>
+          <div className="offer-cta">
+            <Link className="btn btn-secondary" to={offerings.oneToOne.href}>
+              {offerings.oneToOne.cta}
+            </Link>
+          </div>
+        </article>
+
+        <article className="card offer-card">
+          <DisplayText
+            as="h2"
+            text={offerings.videoAnalysis.title}
+            className="size-heading"
+          />
+          <p className="size-body muted" style={{ margin: '0.75rem 0 1rem' }}>
+            {offerings.videoAnalysis.description}
+          </p>
+          <div className="offer-cta">
+            <Link className="btn btn-secondary" to={offerings.videoAnalysis.href}>
+              {offerings.videoAnalysis.cta}
+            </Link>
+          </div>
+        </article>
+      </div>
 
       <section className="card">
         <h2 className="display size-heading">{offerings.resourcesTitle}</h2>
-        <div className="card-stack" style={{ marginTop: '0.9rem' }}>
+        <div className="resource-grid" style={{ marginTop: '0.9rem' }}>
           {offerings.resources.map((resource) => (
             <a
               key={resource.id}
@@ -85,7 +109,7 @@ export function Offerings() {
 
       <section className="card">
         <h2 className="display size-heading">{offerings.socialTitle}</h2>
-        <div className="card-stack" style={{ marginTop: '0.9rem' }}>
+        <div className="social-grid" style={{ marginTop: '0.9rem' }}>
           {offerings.socials.map((social) => (
             <a
               key={social.id}
