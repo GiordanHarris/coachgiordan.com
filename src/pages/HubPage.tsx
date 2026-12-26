@@ -1,5 +1,5 @@
 import { useMemo } from 'react'
-import { useSearchParams } from 'react-router-dom'
+import { useLocation, useNavigate, useSearchParams } from 'react-router-dom'
 import { About } from '../components/About'
 import { Header } from '../components/Header'
 import { Offerings } from '../components/Offerings'
@@ -8,27 +8,29 @@ import { SiteFooter } from '../components/SiteFooter'
 import { TabNav } from '../components/TabNav'
 import { siteConfig, type TabId } from '../config/siteConfig'
 
-function readTab(value: string | null): TabId {
-  return value === 'about' ? 'about' : 'offerings'
+function readTab(value: string | null, hash: string): TabId {
+  if (value === 'about' || hash === '#about') {
+    return 'about'
+  }
+  return 'offerings'
 }
 
 export function HubPage() {
-  const [params, setParams] = useSearchParams()
-  const tab = readTab(params.get('tab'))
+  const [params] = useSearchParams()
+  const location = useLocation()
+  const navigate = useNavigate()
+  const tab = readTab(params.get('tab'), location.hash)
   const expandAll = params.get('expand') === '1'
 
   const setTab = useMemo(
     () => (next: TabId) => {
-      const nextParams = new URLSearchParams(params)
       if (next === 'about') {
-        nextParams.set('tab', 'about')
+        navigate({ pathname: '/', search: '?tab=about', hash: '' }, { replace: true })
       } else {
-        nextParams.delete('tab')
-        nextParams.delete('expand')
+        navigate({ pathname: '/', search: '', hash: '' }, { replace: true })
       }
-      setParams(nextParams, { replace: true })
     },
-    [params, setParams],
+    [navigate],
   )
 
   return (
@@ -36,8 +38,9 @@ export function HubPage() {
       <PageMeta
         title={siteConfig.meta.hubTitle}
         description={siteConfig.meta.hubDescription}
+        path="/"
       />
-      <main className="page-shell section-stack">
+      <main className="page-shell hub-page hub-stack">
         <Header />
         <TabNav active={tab} onChange={setTab} />
         {tab === 'about' ? <About expandAll={expandAll} /> : <Offerings />}

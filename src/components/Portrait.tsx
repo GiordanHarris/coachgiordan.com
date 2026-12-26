@@ -6,7 +6,7 @@ export function Portrait() {
   return (
     <div className="portrait" data-photo-ready={photoUrl ? 'true' : 'false'}>
       {photoUrl ? (
-        <img src={photoUrl} alt={photoAlt} width={1024} height={1024} />
+        <img src={photoUrl} alt={photoAlt} width={512} height={512} />
       ) : (
         <span className="portrait-fallback" aria-label={`${photoAlt} portrait placeholder`}>
           {monogram}

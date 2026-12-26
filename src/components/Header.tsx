@@ -7,17 +7,15 @@ export function Header() {
   const { brand, credibility } = siteConfig
 
   return (
-    <header className="section-stack" style={{ gap: '0.9rem', alignItems: 'center', textAlign: 'center' }}>
+    <header className="hero-header">
       <BrandLockup />
       <Portrait />
       <DisplayText as="h1" text={brand.personName} className="size-display hero-name" />
       <DisplayText as="p" text={brand.title} className="size-heading" />
       <p className="size-body muted">{brand.founder}</p>
       <DisplayText as="p" text={brand.promise} className="size-heading hero-promise" />
-      <p className="size-body muted" style={{ maxWidth: '38rem' }}>
-        {brand.supporting}
-      </p>
-      <div className="credibility" style={{ width: '100%' }}>
+      <p className="size-body muted hero-supporting">{brand.supporting}</p>
+      <div className="credibility">
         {credibility.map((item) => (
           <div className="cred-item" key={item.label}>
             <p className="display size-heading">{item.value}</p>

@@ -1,14 +1,16 @@
 import { chromium } from 'playwright'
 
 const BASE = process.env.PREVIEW_URL ?? 'http://127.0.0.1:4173'
-const WIDTHS = [360, 390, 1280]
+const WIDTHS = [320, 360, 390, 1280]
 const VIEWS = [
   { name: 'offerings', path: '/' },
   { name: 'about', path: '/?tab=about' },
+  { name: 'about-hash', path: '/#about' },
   { name: 'about-expanded', path: '/?tab=about&expand=1' },
-  { name: 'recruit-ready', path: '/recruit-ready' },
-  { name: 'coaching', path: '/coaching' },
-  { name: 'video-analysis', path: '/video-analysis' },
+  { name: 'recruit-ready', path: '/recruit-ready/' },
+  { name: 'coaching', path: '/coaching/' },
+  { name: 'video-analysis', path: '/video-analysis/' },
+  { name: 'privacy', path: '/privacy/' },
 ]
 
 const browser = await chromium.launch({
