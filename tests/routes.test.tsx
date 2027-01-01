@@ -55,20 +55,17 @@ describe('routes', () => {
     ).toBeInTheDocument()
     expect(screen.getByRole('heading', { name: 'What you get' })).toBeInTheDocument()
     expect(
-      screen.getAllByText('Swim-specific strength, dryland, mobility, and recovery.')
-        .length,
-    ).toBeGreaterThan(0)
+      screen.getByText('Swim-specific strength, dryland, mobility, and recovery.'),
+    ).toBeInTheDocument()
     expect(
-      screen.getAllByText("Pool sessions built to sit alongside your team's training.")
-        .length,
-    ).toBeGreaterThan(0)
+      screen.getByText("Pool sessions built to sit alongside your team's training."),
+    ).toBeInTheDocument()
     expect(
-      screen.getAllByText('Swim and lifting technique video review.').length,
-    ).toBeGreaterThan(0)
+      screen.getByText('Swim and lifting technique video review.'),
+    ).toBeInTheDocument()
     expect(
-      screen.getAllByText('A plan built around your races, schedule, and goals.')
-        .length,
-    ).toBeGreaterThan(0)
+      screen.getByText('A plan built around your races, schedule, and goals.'),
+    ).toBeInTheDocument()
     expect(screen.getByRole('heading', { name: 'Approach' })).toBeInTheDocument()
     expect(
       screen.getByText(

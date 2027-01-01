@@ -237,26 +237,8 @@ a {
 }
 
 .featured-copy {
-  margin: 0.55rem 0 0.8rem;
-}
-
-.featured-split {
-  display: flex;
-  flex-direction: column;
-  gap: 0.85rem;
-}
-
-.featured-highlights {
-  display: none;
-  margin: 0;
-  padding-left: 1.1rem;
-}
-
-.featured-actions {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 0.85rem;
+  margin: 0.55rem 0 0.9rem;
+  max-width: 42rem;
 }
 
 .card-credential {
@@ -757,21 +739,6 @@ button.btn {
 
   .tabs {
     max-width: 28rem;
-  }
-
-  .featured-split {
-    display: grid;
-    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
-    gap: 1.5rem;
-    align-items: center;
-  }
-
-  .featured-highlights {
-    display: block;
-  }
-
-  .featured-copy {
-    margin-bottom: 0;
   }
 
   .case-grid,

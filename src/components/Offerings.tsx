@@ -13,31 +13,18 @@ export function Offerings() {
       aria-labelledby="tab-offerings"
     >
       <article className="card card-featured">
-        <div className="featured-split">
-          <div>
-            <span className="badge">{hub.featured.badge}</span>
-            <DisplayText
-              as="h2"
-              text={hub.featured.title}
-              className="size-heading"
-            />
-            <p className="size-body muted featured-copy">
-              {hub.featured.description}
-            </p>
-          </div>
-          <div className="featured-actions">
-            <Link className="btn btn-primary" to={hub.featured.href}>
-              {hub.featured.cta}
-            </Link>
-            <ul className="size-body muted featured-highlights">
-              {hub.whatYouGet.map((item) => (
-                <li key={item} style={{ marginBottom: '0.4rem' }}>
-                  {item}
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
+        <span className="badge">{hub.featured.badge}</span>
+        <DisplayText
+          as="h2"
+          text={hub.featured.title}
+          className="size-heading"
+        />
+        <p className="size-body muted featured-copy">
+          {hub.featured.description}
+        </p>
+        <Link className="btn btn-primary" to={hub.featured.href}>
+          {hub.featured.cta}
+        </Link>
       </article>
 
       <div className="split-grid">
