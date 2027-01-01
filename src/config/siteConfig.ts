@@ -107,7 +107,7 @@ export const siteConfig = {
   },
   hub: {
     featured: {
-      badge: 'Virtual Coaching',
+      badge: 'Now Open',
       title: 'VIRTUAL COACHING',
       description:
         'A small number of virtual coaching spots through Gold Medal Performance for swimmers who want more speed and power with a plan built around their races, schedule, and goals.',
@@ -595,7 +595,7 @@ export const siteConfig = {
   apply: {
     title: 'APPLY',
     intro:
-      'Submit this intake form to apply for virtual coaching through Gold Medal Performance. Individualized 1:1 Coaching, Standalone Video Analysis, and Recruit Ready are available as offers. Filling this out is free and does not commit you to anything.',
+      'Submit this intake form to apply for virtual coaching through Gold Medal Performance. Apply for Individualized 1:1 Coaching, Standalone Video Analysis, or Recruit Ready. It\'s free and doesn\'t commit you to anything.',
     submit: 'Submit Application',
     successTitle: 'Application received',
     successBody:
