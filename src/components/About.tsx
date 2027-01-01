@@ -164,7 +164,7 @@ export function About({ expandAll = false }: AboutProps) {
           <Link className="btn btn-secondary" to="/coaching/">
             {about.ctaCoaching}
           </Link>
-          <Link className="btn btn-secondary" to="/recruit-ready/">
+          <Link className="btn btn-secondary" to="/college-prep/">
             {about.ctaRecruitReady}
           </Link>
           <Link className="btn btn-secondary" to="/">

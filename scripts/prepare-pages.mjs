@@ -10,11 +10,11 @@ if (!existsSync(indexHtmlPath)) {
 
 const pages = [
   {
-    dir: 'recruit-ready',
-    title: 'Recruit Ready | Gold Medal Performance',
+    dir: 'college-prep',
+    title: 'GMP College Prep | Gold Medal Performance',
     description:
       'Individualized swim and strength coaching for club and high school swimmers preparing for collegiate and higher-level competition.',
-    url: 'https://gmpswim.com/recruit-ready/',
+    url: 'https://gmpswim.com/college-prep/',
   },
   {
     dir: 'coaching',
@@ -41,7 +41,7 @@ const pages = [
     dir: 'apply',
     title: 'Apply | Gold Medal Performance',
     description:
-      'Submit a Gold Medal Performance intake application for virtual coaching, Video Analysis, or Recruit Ready.',
+      'Submit a Gold Medal Performance intake application for virtual coaching, Video Analysis, or GMP College Prep.',
     url: 'https://gmpswim.com/apply/',
   },
 ]
@@ -102,8 +102,17 @@ for (const page of pages) {
   writeFileSync(join(routeDir, 'index.html'), applyMeta(indexHtml, page))
 }
 
+const redirectSource = join(process.cwd(), 'public/recruit-ready/index.html')
+const redirectDir = join(dist, 'recruit-ready')
+mkdirSync(redirectDir, { recursive: true })
+writeFileSync(join(redirectDir, 'index.html'), readFileSync(redirectSource, 'utf8'))
+
 if (!existsSync(join(dist, '404.html'))) {
   throw new Error('dist/404.html is missing. Keep the real not-found page in public/.')
+}
+
+if (!existsSync(join(dist, 'recruit-ready/index.html'))) {
+  throw new Error('dist/recruit-ready/index.html is missing. Keep the static redirect page.')
 }
 
 console.log('Prepared GitHub Pages route files with per-page metadata.')

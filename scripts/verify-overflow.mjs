@@ -7,11 +7,13 @@ const VIEWS = [
   { name: 'about', path: '/?tab=about' },
   { name: 'about-hash', path: '/#about' },
   { name: 'about-expanded', path: '/?tab=about&expand=1' },
-  { name: 'recruit-ready', path: '/recruit-ready/' },
+  { name: 'college-prep', path: '/college-prep/' },
+  { name: 'recruit-ready-redirect', path: '/recruit-ready/' },
   { name: 'coaching', path: '/coaching/' },
   { name: 'video-analysis', path: '/video-analysis/' },
   { name: 'privacy', path: '/privacy/' },
   { name: 'apply', path: '/apply/?offer=recruit-ready' },
+  { name: 'apply-college-prep', path: '/apply/?offer=college-prep' },
   { name: 'apply-default', path: '/apply/' },
 ]
 

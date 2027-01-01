@@ -107,7 +107,7 @@ describe('content rules', () => {
 
   it('preserves locked destinations and brand assets', () => {
     expect(siteConfig.links.application).toBe('/apply/')
-    expect(siteConfig.links.applyRecruitReady).toBe('/apply/?offer=recruit-ready')
+    expect(siteConfig.links.applyRecruitReady).toBe('/apply/?offer=college-prep')
     expect(siteConfig.links.applyCoachingSwim).toBe('/apply/?offer=coaching-swim')
     expect(siteConfig.links.applyCoachingStrength).toBe(
       '/apply/?offer=coaching-strength',
@@ -154,7 +154,7 @@ describe('content rules', () => {
     const sitemap = readFileSync(join(ROOT, 'public/sitemap.xml'), 'utf8')
     for (const url of [
       'https://gmpswim.com/',
-      'https://gmpswim.com/recruit-ready/',
+      'https://gmpswim.com/college-prep/',
       'https://gmpswim.com/coaching/',
       'https://gmpswim.com/video-analysis/',
       'https://gmpswim.com/privacy/',
@@ -162,6 +162,13 @@ describe('content rules', () => {
     ]) {
       expect(sitemap).toContain(url)
     }
+    expect(sitemap).not.toContain('https://gmpswim.com/recruit-ready/')
+    const redirectHtml = readFileSync(join(ROOT, 'public/recruit-ready/index.html'), 'utf8')
+    expect(redirectHtml).toContain('http-equiv="refresh"')
+    expect(redirectHtml).toContain('url=/college-prep/')
+    expect(redirectHtml).toContain("window.location.replace('/college-prep/')")
+    expect(redirectHtml).toContain('rel="canonical" href="https://gmpswim.com/college-prep/"')
+    expect(redirectHtml).toContain('name="robots" content="noindex"')
     expect(existsSync(join(ROOT, 'public/og-image.png'))).toBe(true)
     expect(existsSync(join(ROOT, 'public/404.html'))).toBe(true)
     expect(readFileSync(join(ROOT, 'public/404.html'), 'utf8')).toContain('Page not found')
@@ -249,16 +256,16 @@ describe('content rules', () => {
       'Takes 3 minutes. Applications are reviewed personally for fit, and qualified athletes are invited to an introductory consultation (parent or guardian joins if under 18).',
     )
     expect(siteConfig.products.recruitReady.process[0]).toBe(
-      'Complete your Recruit Ready application.',
+      'Complete your GMP College Prep application.',
     )
     expect(siteConfig.products.recruitReady.faqs[3]?.answer).toBe(
-      'Click Apply for Recruit Ready to submit your application. Every application is reviewed for fit, and qualified athletes are invited to an introductory consultation. A parent or guardian must join that call if the swimmer is under 18.',
+      'Click Apply for GMP College Prep to submit your application. Every application is reviewed for fit, and qualified athletes are invited to an introductory consultation. A parent or guardian must join that call if the swimmer is under 18.',
     )
     expect(siteConfig.products.recruitReady.bottomCta).toEqual({
       heading: 'Ready to train with a plan for college swimming?',
       support:
         'Founding spots are limited to the first 3 athletes or March 31, 2027, whichever comes first. Submit your application for a personal fit review.',
-      button: 'Apply for Recruit Ready',
+      button: 'Apply for GMP College Prep',
     })
     expect(siteConfig.products.recruitReady.deliverables).toEqual([
       {
@@ -302,7 +309,7 @@ describe('content rules', () => {
     expect(siteConfig.products.recruitReady.standard.monthly).toBe('$450/month for 6 months')
     expect(siteConfig.products.recruitReady.guardrailsTitle).toBe('Important limits')
     expect(siteConfig.products.recruitReady.faqs[0]?.question).toBe(
-      'Does Recruit Ready guarantee a college roster spot?',
+      'Does GMP College Prep guarantee a college roster spot?',
     )
     expect(siteConfig.products.coaching.purpose).toBe(
       'Personalized virtual coaching tailored to training needs, ability level, and goals, including athletes who are not focused on college swimming.',
@@ -311,7 +318,7 @@ describe('content rules', () => {
       'Swimmers whose goals are not centered on college swimming.',
     )
     expect(siteConfig.products.coaching.whoNot[0]).toBe(
-      'Athletes whose main goal is preparing for college swimming. Recruit Ready may be a better fit.',
+      'Athletes whose main goal is preparing for college swimming. GMP College Prep may be a better fit.',
     )
     expect(JSON.stringify(siteConfig)).not.toContain('/terms')
   })
