@@ -112,7 +112,7 @@ export function VideoAnalysisPage() {
           <Link className="btn btn-secondary" to="/?tab=about">
             {siteConfig.products.returnAbout}
           </Link>
-          <Link className="btn btn-secondary" to="/recruit-ready/">
+          <Link className="btn btn-secondary" to="/college-prep/">
             {siteConfig.products.siblingRecruitReady}
           </Link>
           <Link className="btn btn-secondary" to="/coaching/">

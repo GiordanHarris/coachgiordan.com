@@ -1,5 +1,5 @@
 import { ProductPage } from '../components/ProductPage'
 
-export function RecruitReadyPage() {
+export function CollegePrepPage() {
   return <ProductPage kind="recruitReady" />
 }

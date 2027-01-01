@@ -55,12 +55,22 @@ describe('apply intake form', () => {
     },
   )
 
-  it('shows College Goal only for Recruit Ready and Video Link only for Video Analysis', async () => {
+  it('maps the old recruit-ready offer param to GMP College Prep', () => {
+    renderAt('/apply/?offer=recruit-ready')
+    expect(screen.getByLabelText('Offer Selected')).toHaveValue(
+      'GMP College Prep (6-Month Program)',
+    )
+    expect(
+      screen.getByLabelText('College Swimming Goal & Target Start Year (optional)'),
+    ).toBeInTheDocument()
+  })
+
+  it('shows College Goal only for GMP College Prep and Video Link only for Video Analysis', async () => {
     const user = userEvent.setup()
     renderAt('/apply/')
     const select = screen.getByLabelText('Offer Selected')
 
-    await user.selectOptions(select, 'Recruit Ready (6-Month Program)')
+    await user.selectOptions(select, 'GMP College Prep (6-Month Program)')
     expect(
       screen.getByLabelText('College Swimming Goal & Target Start Year (optional)'),
     ).toBeInTheDocument()

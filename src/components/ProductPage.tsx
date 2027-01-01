@@ -88,7 +88,7 @@ function CaseStudyCards() {
 
 export function ProductPage({ kind }: ProductPageProps) {
   const isRecruitReady = kind === 'recruitReady'
-  const siblingHref = isRecruitReady ? '/coaching/' : '/recruit-ready/'
+  const siblingHref = isRecruitReady ? '/coaching/' : '/college-prep/'
   const siblingLabel = isRecruitReady
     ? siteConfig.products.siblingCoaching
     : siteConfig.products.siblingRecruitReady
@@ -98,7 +98,7 @@ export function ProductPage({ kind }: ProductPageProps) {
   const metaDescription = isRecruitReady
     ? siteConfig.meta.recruitReadyDescription
     : siteConfig.meta.coachingDescription
-  const canonicalPath = isRecruitReady ? '/recruit-ready/' : '/coaching/'
+  const canonicalPath = isRecruitReady ? '/college-prep/' : '/coaching/'
   const product = isRecruitReady
     ? siteConfig.products.recruitReady
     : siteConfig.products.coaching

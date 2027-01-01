@@ -20,14 +20,14 @@ async function capture(path, file, viewport, fullPage) {
 
 await capture('/', `${OUT}/hub-desktop-1440.png`, { width: 1440, height: 900 }, true)
 await capture(
-  '/recruit-ready/',
-  `${OUT}/recruit-ready-desktop-1440.png`,
+  '/college-prep/',
+  `${OUT}/college-prep-desktop-1440.png`,
   { width: 1440, height: 900 },
   true,
 )
 await capture(
-  '/recruit-ready/',
-  `${OUT}/recruit-ready-mobile-390.png`,
+  '/college-prep/',
+  `${OUT}/college-prep-mobile-390.png`,
   { width: 390, height: 844 },
   true,
 )

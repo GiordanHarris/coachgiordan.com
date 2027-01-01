@@ -8,7 +8,7 @@ import {
   INTAKE_ENDPOINT,
   INTAKE_OFFERS,
   INTAKE_ROLES,
-  isRecruitReadyOffer,
+  isCollegePrepOffer,
   isVideoOffer,
   offerLabelFromSlug,
   type IntakeRole,
@@ -103,7 +103,7 @@ export function ApplyPage() {
   const [submitted, setSubmitted] = useState(false)
   const [submitError, setSubmitError] = useState('')
 
-  const showCollegeGoal = isRecruitReadyOffer(form.offer)
+  const showCollegeGoal = isCollegePrepOffer(form.offer)
   const showVideoLink = isVideoOffer(form.offer)
 
   const sourcePage = useMemo(() => readSourcePage(), [])

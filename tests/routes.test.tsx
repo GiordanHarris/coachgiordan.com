@@ -1,7 +1,7 @@
 import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { MemoryRouter } from 'react-router-dom'
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 import App from '../src/App'
 import { formatDeliverable, siteConfig } from '../src/config/siteConfig'
 
@@ -108,7 +108,7 @@ describe('routes', () => {
     expect(
       screen.getByText('For high school swimmers preparing for college swimming.'),
     ).toBeInTheDocument()
-    expect(screen.getByRole('heading', { name: 'RECRUIT READY' })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'GMP COLLEGE PREP' })).toBeInTheDocument()
     expect(
       screen.getByText(
         'Virtual swim coaching, strength & conditioning, or a combined program.',
@@ -132,9 +132,9 @@ describe('routes', () => {
       'aria-selected',
       'true',
     )
-    expect(screen.getByRole('link', { name: 'Explore Recruit Ready' })).toHaveAttribute(
+    expect(screen.getByRole('link', { name: 'Explore GMP College Prep' })).toHaveAttribute(
       'href',
-      '/recruit-ready/',
+      '/college-prep/',
     )
     expect(screen.getByRole('link', { name: 'Explore 1:1 Coaching' })).toHaveAttribute(
       'href',
@@ -232,15 +232,27 @@ describe('routes', () => {
     expect(document.body.textContent).not.toMatch(/\$/)
   })
 
-  it('renders the Recruit Ready product page with the locked 6-month offer', () => {
+  it('shows a GMP College Prep link on the old Recruit Ready path', () => {
+    const replace = vi.fn()
+    vi.stubGlobal('location', { ...window.location, replace })
     renderAt('/recruit-ready/')
+    expect(replace).toHaveBeenCalledWith('/college-prep/')
+    expect(screen.getByRole('link', { name: 'GMP College Prep' })).toHaveAttribute(
+      'href',
+      '/college-prep/',
+    )
+    vi.unstubAllGlobals()
+  })
+
+  it('renders the GMP College Prep product page with the locked 6-month offer', () => {
+    renderAt('/college-prep/')
     expect(screen.queryByText(/Development preview/i)).not.toBeInTheDocument()
     expect(screen.queryByText(/No testimonials are published in this preview/i)).not.toBeInTheDocument()
-    expect(screen.getByRole('heading', { name: 'RECRUIT READY' })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'GMP COLLEGE PREP' })).toBeInTheDocument()
     expect(screen.getByRole('heading', { name: 'Important limits' })).toBeInTheDocument()
     expect(
       screen.getByText(
-        'Recruit Ready supports training and college readiness. It does not promise a roster spot or a scholarship.',
+        'GMP College Prep supports training and college readiness. It does not promise a roster spot or a scholarship.',
       ),
     ).toBeInTheDocument()
     expect(
@@ -249,7 +261,7 @@ describe('routes', () => {
       ),
     ).toBeInTheDocument()
     expect(
-      screen.getByText('Recruit Ready is explicitly not a recruiting agency.'),
+      screen.getByText('GMP College Prep is explicitly not a recruiting agency.'),
     ).toBeInTheDocument()
     expect(screen.getByRole('heading', { name: 'Who it is for' })).toBeInTheDocument()
     expect(
@@ -303,12 +315,12 @@ describe('routes', () => {
     expect(
       screen.queryByText('Swim-specific dryland and strength programming'),
     ).not.toBeInTheDocument()
-    expect(screen.getByText('Complete your Recruit Ready application.')).toBeInTheDocument()
-    expect(screen.queryByText('1. Complete your Recruit Ready application.')).not.toBeInTheDocument()
+    expect(screen.getByText('Complete your GMP College Prep application.')).toBeInTheDocument()
+    expect(screen.queryByText('1. Complete your GMP College Prep application.')).not.toBeInTheDocument()
     expect(screen.queryByText(/central intake form/i)).not.toBeInTheDocument()
     expect(
       screen.getByText(
-        'Click Apply for Recruit Ready to submit your application. Every application is reviewed for fit, and qualified athletes are invited to an introductory consultation. A parent or guardian must join that call if the swimmer is under 18.',
+        'Click Apply for GMP College Prep to submit your application. Every application is reviewed for fit, and qualified athletes are invited to an introductory consultation. A parent or guardian must join that call if the swimmer is under 18.',
       ),
     ).toBeInTheDocument()
     expect(
@@ -337,16 +349,16 @@ describe('routes', () => {
     expect(screen.getByText('3.79-second drop')).toBeInTheDocument()
     expect(screen.getByRole('heading', { name: 'FAQ' })).toBeInTheDocument()
     expect(
-      screen.getByText('Does Recruit Ready guarantee a college roster spot?'),
+      screen.getByText('Does GMP College Prep guarantee a college roster spot?'),
     ).toBeInTheDocument()
     expect(
-      screen.queryByText('Does Recruit Ready guarantee that I will be recruited?'),
+      screen.queryByText('Does GMP College Prep guarantee that I will be recruited?'),
     ).not.toBeInTheDocument()
     expect(screen.queryByText('Pricing to be confirmed')).not.toBeInTheDocument()
     expect(screen.queryByText('Performance Coaching')).not.toBeInTheDocument()
     expect(screen.queryByText(/One locked 6-month offer/)).not.toBeInTheDocument()
-    expect(screen.getAllByRole('link', { name: 'Apply for Recruit Ready' }).length).toBeGreaterThanOrEqual(3)
-    for (const link of screen.getAllByRole('link', { name: 'Apply for Recruit Ready' })) {
+    expect(screen.getAllByRole('link', { name: 'Apply for GMP College Prep' }).length).toBeGreaterThanOrEqual(3)
+    for (const link of screen.getAllByRole('link', { name: 'Apply for GMP College Prep' })) {
       expect(link).toHaveAttribute('href', siteConfig.links.applyRecruitReady)
     }
     expect(screen.getAllByRole('link', { name: 'Back to Hub' })[0]).toHaveAttribute(
@@ -379,7 +391,7 @@ describe('routes', () => {
     ).toBeInTheDocument()
     expect(
       screen.getByText(
-        'Athletes whose main goal is preparing for college swimming. Recruit Ready may be a better fit.',
+        'Athletes whose main goal is preparing for college swimming. GMP College Prep may be a better fit.',
       ),
     ).toBeInTheDocument()
     expect(screen.getByText('Swim Only 1:1')).toBeInTheDocument()
@@ -389,7 +401,7 @@ describe('routes', () => {
     expect(screen.getByText('$300/month')).toBeInTheDocument()
     expect(
       screen.getByText(
-        'Does not include recruiting services. Recruit Ready focuses on training and college readiness, with general education on how the college process works.',
+        'Does not include recruiting services. GMP College Prep focuses on training and college readiness, with general education on how the college process works.',
       ),
     ).toBeInTheDocument()
     expect(
@@ -415,9 +427,9 @@ describe('routes', () => {
       ),
     ).toBeInTheDocument()
     expect(screen.queryByText(/Use Apply for 1:1 Coaching/)).not.toBeInTheDocument()
-    expect(screen.getByRole('link', { name: 'Recruit Ready' })).toHaveAttribute(
+    expect(screen.getByRole('link', { name: 'GMP College Prep' })).toHaveAttribute(
       'href',
-      '/recruit-ready/',
+      '/college-prep/',
     )
   })
 
@@ -436,7 +448,7 @@ describe('routes', () => {
     expect(screen.getByText('$75')).toBeInTheDocument()
     expect(
       screen.getByText(
-        '100% of the $50 Founding Beta clip fee is credited toward Recruit Ready if you enroll within 14 days.',
+        '100% of the $50 Founding Beta clip fee is credited toward GMP College Prep if you enroll within 14 days.',
       ),
     ).toBeInTheDocument()
     expect(screen.getAllByRole('link', { name: 'Request Founding Beta' })[0]).toHaveAttribute(
@@ -456,9 +468,9 @@ describe('routes', () => {
       'href',
       '/?tab=about',
     )
-    expect(screen.getByRole('link', { name: 'Recruit Ready' })).toHaveAttribute(
+    expect(screen.getByRole('link', { name: 'GMP College Prep' })).toHaveAttribute(
       'href',
-      '/recruit-ready/',
+      '/college-prep/',
     )
     expect(
       screen.getByRole('link', { name: 'Individualized 1:1 Coaching' }),

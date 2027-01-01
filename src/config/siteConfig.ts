@@ -52,7 +52,7 @@ export const siteConfig = {
     hubTitle: 'Gold Medal Performance | Giordan Harris | Virtual Swim Coaching',
     hubDescription:
       'Virtual high-performance swim coaching through Gold Medal Performance, led by two-time Olympian Giordan Harris.',
-    recruitReadyTitle: 'Recruit Ready | Gold Medal Performance',
+    recruitReadyTitle: 'GMP College Prep | Gold Medal Performance',
     recruitReadyDescription:
       'Individualized swim and strength coaching for club and high school swimmers preparing for collegiate and higher-level competition.',
     coachingTitle: 'Individualized Swim & Strength Coaching | Gold Medal Performance',
@@ -66,7 +66,7 @@ export const siteConfig = {
       'How Gold Medal Performance collects, uses, and protects inquiry and application information.',
     applyTitle: 'Apply | Gold Medal Performance',
     applyDescription:
-      'Submit a Gold Medal Performance intake application for virtual coaching, Video Analysis, or Recruit Ready.',
+      'Submit a Gold Medal Performance intake application for virtual coaching, Video Analysis, or GMP College Prep.',
     notFoundTitle: 'Page not found | Gold Medal Performance',
     notFoundDescription: 'The page you requested could not be found.',
     ogImage: 'https://gmpswim.com/og-image.png',
@@ -85,7 +85,7 @@ export const siteConfig = {
   },
   links: {
     application: '/apply/',
-    applyRecruitReady: '/apply/?offer=recruit-ready',
+    applyRecruitReady: '/apply/?offer=college-prep',
     applyCoachingSwim: '/apply/?offer=coaching-swim',
     applyCoachingStrength: '/apply/?offer=coaching-strength',
     applyCoachingCombined: '/apply/?offer=coaching-combined',
@@ -135,11 +135,11 @@ export const siteConfig = {
   },
   offerings: {
     recruitReady: {
-      title: 'RECRUIT READY',
+      title: 'GMP COLLEGE PREP',
       description:
         'For high school swimmers preparing for college swimming.',
-      cta: 'Explore Recruit Ready',
-      href: '/recruit-ready/',
+      cta: 'Explore GMP College Prep',
+      href: '/college-prep/',
     },
     oneToOne: {
       title: 'INDIVIDUALIZED 1:1 COACHING',
@@ -314,16 +314,16 @@ export const siteConfig = {
     ctaLead: 'Ready to explore coaching built around you?',
     ctaOfferings: 'View Offerings',
     ctaApply: 'Apply',
-    ctaRecruitReady: 'Explore Recruit Ready',
+    ctaRecruitReady: 'Explore GMP College Prep',
     ctaCoaching: 'Explore 1:1 Coaching',
   },
   products: {
-    applyRecruitReady: 'Apply for Recruit Ready',
+    applyRecruitReady: 'Apply for GMP College Prep',
     applyCoaching: 'Apply for 1:1 Coaching',
     requestVideoAnalysis: 'Request Video Analysis',
     returnHub: 'Back to Hub',
     returnAbout: 'About Me',
-    siblingRecruitReady: 'Recruit Ready',
+    siblingRecruitReady: 'GMP College Prep',
     siblingCoaching: 'Individualized 1:1 Coaching',
     siblingVideoAnalysis: 'Video Analysis',
     process: [
@@ -334,7 +334,7 @@ export const siteConfig = {
       'Onboarding begins after enrollment.',
     ],
     recruitReady: {
-      title: 'RECRUIT READY',
+      title: 'GMP COLLEGE PREP',
       audience:
         'For club, high school, and international athletes aspiring to swim in college.',
       purpose:
@@ -367,7 +367,7 @@ export const siteConfig = {
       applySupport:
         'Takes 3 minutes. Applications are reviewed personally for fit, and qualified athletes are invited to an introductory consultation (parent or guardian joins if under 18).',
       process: [
-        'Complete your Recruit Ready application.',
+        'Complete your GMP College Prep application.',
         'Applications are reviewed for fit.',
         'Qualified applicants are invited to an introductory consultation.',
         'Enrollment follows the published offer after the consultation and agreement.',
@@ -414,9 +414,9 @@ export const siteConfig = {
       ],
       guardrailsTitle: 'Important limits',
       guardrails: [
-        'Recruit Ready supports training and college readiness. It does not promise a roster spot or a scholarship.',
+        'GMP College Prep supports training and college readiness. It does not promise a roster spot or a scholarship.',
         'Parent or guardian must join the introductory call if the swimmer is under 18.',
-        'Recruit Ready is explicitly not a recruiting agency.',
+        'GMP College Prep is explicitly not a recruiting agency.',
       ],
       results:
         'Recent athlete development cases are listed below and on the About Me tab.',
@@ -424,18 +424,18 @@ export const siteConfig = {
         heading: 'Ready to train with a plan for college swimming?',
         support:
           'Founding spots are limited to the first 3 athletes or March 31, 2027, whichever comes first. Submit your application for a personal fit review.',
-        button: 'Apply for Recruit Ready',
+        button: 'Apply for GMP College Prep',
       },
       faqs: [
         {
-          question: 'Does Recruit Ready guarantee a college roster spot?',
+          question: 'Does GMP College Prep guarantee a college roster spot?',
           answer:
-            'No. Recruit Ready supports training and college readiness. It does not promise a roster spot or a scholarship.',
+            'No. GMP College Prep supports training and college readiness. It does not promise a roster spot or a scholarship.',
         },
         {
-          question: 'Is Recruit Ready a recruiting agency?',
+          question: 'Is GMP College Prep a recruiting agency?',
           answer:
-            'No. Recruit Ready is athlete development. It does not recruit athletes for schools, negotiate scholarships, or contact coaches on an athlete\'s behalf. The athlete remains the voice.',
+            'No. GMP College Prep is athlete development. It does not recruit athletes for schools, negotiate scholarships, or contact coaches on an athlete\'s behalf. The athlete remains the voice.',
         },
         {
           question: 'Does this replace my club coach?',
@@ -445,7 +445,7 @@ export const siteConfig = {
         {
           question: 'How do I apply?',
           answer:
-            'Click Apply for Recruit Ready to submit your application. Every application is reviewed for fit, and qualified athletes are invited to an introductory consultation. A parent or guardian must join that call if the swimmer is under 18.',
+            'Click Apply for GMP College Prep to submit your application. Every application is reviewed for fit, and qualified athletes are invited to an introductory consultation. A parent or guardian must join that call if the swimmer is under 18.',
         },
       ] satisfies FaqItem[],
     },
@@ -462,7 +462,7 @@ export const siteConfig = {
         'Swimmers whose goals are not centered on college swimming.',
       ],
       whoNot: [
-        'Athletes whose main goal is preparing for college swimming. Recruit Ready may be a better fit.',
+        'Athletes whose main goal is preparing for college swimming. GMP College Prep may be a better fit.',
       ],
       pricingTitle: 'Published monthly pricing',
       pathways: [
@@ -497,7 +497,7 @@ export const siteConfig = {
         'Built to complement existing team or club training.',
       ],
       exclusion:
-        'Does not include recruiting services. Recruit Ready focuses on training and college readiness, with general education on how the college process works.',
+        'Does not include recruiting services. GMP College Prep focuses on training and college readiness, with general education on how the college process works.',
       results:
         'Recent athlete development cases are listed below and on the About Me tab.',
       faqs: [
@@ -507,9 +507,9 @@ export const siteConfig = {
             'Swim Only 1:1 is $225/month. Strength & Conditioning Only 1:1 is $225/month. Combined 1:1 (Swim + S&C) is $300/month.',
         },
         {
-          question: 'Is this the same as Recruit Ready?',
+          question: 'Is this the same as GMP College Prep?',
           answer:
-            'No. Individualized 1:1 Coaching is broader and is not recruitment-focused. Recruit Ready is the 6-month program for swimmers preparing for college swimming, with training for college readiness and general education on how the college process works.',
+            'No. Individualized 1:1 Coaching is broader and is not recruitment-focused. GMP College Prep is the 6-month program for swimmers preparing for college swimming, with training for college readiness and general education on how the college process works.',
         },
         {
           question: 'Can I keep training with my team coach?',
@@ -553,7 +553,7 @@ export const siteConfig = {
       includes: [
         '1 video clip under 2 minutes.',
         'Detailed coaching breakdown with 72-hour turnaround.',
-        '100% of the $50 Founding Beta clip fee is credited toward Recruit Ready if you enroll within 14 days.',
+        '100% of the $50 Founding Beta clip fee is credited toward GMP College Prep if you enroll within 14 days.',
       ],
     },
   },
@@ -595,7 +595,7 @@ export const siteConfig = {
   apply: {
     title: 'APPLY',
     intro:
-      'Submit this intake form to apply for virtual coaching through Gold Medal Performance. Apply for Individualized 1:1 Coaching, Standalone Video Analysis, or Recruit Ready. It\'s free and doesn\'t commit you to anything.',
+      'Submit this intake form to apply for virtual coaching through Gold Medal Performance. Apply for Individualized 1:1 Coaching, Standalone Video Analysis, or GMP College Prep. It\'s free and doesn\'t commit you to anything.',
     submit: 'Submit Application',
     successTitle: 'Application received',
     successBody:

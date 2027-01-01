@@ -3,8 +3,8 @@ export const INTAKE_ENDPOINT =
 
 export const INTAKE_OFFERS = [
   {
-    slug: 'recruit-ready',
-    label: 'Recruit Ready (6-Month Program)',
+    slug: 'college-prep',
+    label: 'GMP College Prep (6-Month Program)',
   },
   {
     slug: 'coaching-swim',
@@ -45,7 +45,11 @@ export const INTAKE_ROLES = [
 
 export type IntakeRole = (typeof INTAKE_ROLES)[number]
 
-export const RECRUIT_READY_OFFER: OfferLabel = 'Recruit Ready (6-Month Program)'
+export const COLLEGE_PREP_OFFER: OfferLabel = 'GMP College Prep (6-Month Program)'
+
+const OFFER_SLUG_ALIASES: Record<string, OfferSlug> = {
+  'recruit-ready': 'college-prep',
+}
 
 export const VIDEO_OFFERS: readonly OfferLabel[] = [
   'Standalone Video Analysis: Founding Beta ($50)',
@@ -58,12 +62,13 @@ export function applyHref(slug?: OfferSlug): string {
 }
 
 export function offerLabelFromSlug(slug: string | null): OfferLabel | '' {
-  const match = INTAKE_OFFERS.find((offer) => offer.slug === slug)
+  const normalized = slug ? (OFFER_SLUG_ALIASES[slug] ?? slug) : slug
+  const match = INTAKE_OFFERS.find((offer) => offer.slug === normalized)
   return match?.label ?? ''
 }
 
-export function isRecruitReadyOffer(label: string): boolean {
-  return label === RECRUIT_READY_OFFER
+export function isCollegePrepOffer(label: string): boolean {
+  return label === COLLEGE_PREP_OFFER
 }
 
 export function isVideoOffer(label: string): boolean {
