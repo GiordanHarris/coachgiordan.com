@@ -338,11 +338,11 @@ export const siteConfig = {
       audience:
         'For club, high school, and international athletes aspiring to swim in college.',
       purpose:
-        '6-month offer: individualized swim and strength coaching with college recruiting mentorship.',
+        '6-month offer: individualized swim and strength training for college readiness, with general education on how the college process works.',
       whoFor: [
-        'Club and high school swimmers preparing for collegiate competition.',
-        'Swimmers preparing for higher-level or international competition.',
-        'Athletes who want individualized swim and strength work, plus college recruiting mentorship.',
+        'High school swimmers training to meet college-level standards.',
+        'Swimmers building race skills, technique, and strength for a college training load.',
+        'Athletes who want general education on how the college process works, including timelines, what to expect, and questions to ask.',
       ],
       whoNot: [
         'Swimmers who want a recruiting agency to contact schools, negotiate scholarships, or promise placement.',
@@ -396,14 +396,14 @@ export const siteConfig = {
           detail: 'Regular swim and strength technique video reviews with a 72-hour turnaround.',
         },
         {
-          benefit: 'Navigate college recruiting with a clear plan instead of guessing:',
+          benefit: 'Learn how the college process works:',
           detail:
-            'Hands-on recruiting mentorship covering your target school list, recruiting timeline, and how to present yourself and communicate with college coaches (the athlete always remains the voice).',
+            'General education on timelines, what to expect, and questions to ask. This is educational guidance, not personal outreach or advocacy.',
         },
         {
           benefit: 'Understand the US college pathway as an international athlete:',
           detail:
-            'Practical guidance on the US recruiting timeline and process for international swimmers, with official eligibility and visa rules directed to official sources.',
+            'General education on the US college process and timeline for international swimmers, with official eligibility and visa rules directed to official sources.',
         },
       ],
       rhythmTitle: 'Weekly rhythm and communication',
@@ -414,7 +414,7 @@ export const siteConfig = {
       ],
       guardrailsTitle: 'Important limits',
       guardrails: [
-        'Recruit Ready prepares a swimmer for college recruiting. It does not promise a roster spot or a scholarship.',
+        'Recruit Ready supports training and college readiness. It does not promise a roster spot or a scholarship.',
         'Parent or guardian must join the introductory call if the swimmer is under 18.',
         'Recruit Ready is explicitly not a recruiting agency.',
       ],
@@ -430,7 +430,7 @@ export const siteConfig = {
         {
           question: 'Does Recruit Ready guarantee that I will be recruited?',
           answer:
-            'No. Recruit Ready prepares a swimmer for college recruiting. It does not promise a roster spot or a scholarship.',
+            'No. Recruit Ready supports training and college readiness. It does not promise a roster spot or a scholarship.',
         },
         {
           question: 'Is Recruit Ready a recruiting agency?',
@@ -462,7 +462,7 @@ export const siteConfig = {
         'Swimmers whose goals are not centered on collegiate recruitment.',
       ],
       whoNot: [
-        'Athletes whose main objective is collegiate or higher-level preparation with mentorship on collegiate expectations. Recruit Ready may be a better fit.',
+        'Athletes whose main objective is collegiate preparation and college readiness. Recruit Ready may be a better fit.',
       ],
       pricingTitle: 'Published monthly pricing',
       pathways: [
@@ -497,7 +497,7 @@ export const siteConfig = {
         'Built to complement existing team or club training.',
       ],
       exclusion:
-        'Does not include college recruiting mentorship. Recruit Ready covers recruiting mentorship.',
+        'Does not include recruiting services. Recruit Ready focuses on training and college readiness, with general education on how the college process works.',
       results:
         'Recent athlete development cases are listed below and on the About Me tab.',
       faqs: [
@@ -509,7 +509,7 @@ export const siteConfig = {
         {
           question: 'Is this the same as Recruit Ready?',
           answer:
-            'No. Individualized 1:1 Coaching is broader and is not recruitment-focused. Recruit Ready is the 6-month program for swimmers preparing for collegiate or higher-level competition, and it covers recruiting mentorship.',
+            'No. Individualized 1:1 Coaching is broader and is not recruitment-focused. Recruit Ready is the 6-month program for swimmers preparing for college swimming, with training for college readiness and general education on how the college process works.',
         },
         {
           question: 'Can I keep training with my team coach?',

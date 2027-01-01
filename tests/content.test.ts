@@ -282,14 +282,14 @@ describe('content rules', () => {
         detail: 'Regular swim and strength technique video reviews with a 72-hour turnaround.',
       },
       {
-        benefit: 'Navigate college recruiting with a clear plan instead of guessing:',
+        benefit: 'Learn how the college process works:',
         detail:
-          'Hands-on recruiting mentorship covering your target school list, recruiting timeline, and how to present yourself and communicate with college coaches (the athlete always remains the voice).',
+          'General education on timelines, what to expect, and questions to ask. This is educational guidance, not personal outreach or advocacy.',
       },
       {
         benefit: 'Understand the US college pathway as an international athlete:',
         detail:
-          'Practical guidance on the US recruiting timeline and process for international swimmers, with official eligibility and visa rules directed to official sources.',
+          'General education on the US college process and timeline for international swimmers, with official eligibility and visa rules directed to official sources.',
       },
     ])
     expect(JSON.stringify(siteConfig.products.recruitReady)).not.toContain(

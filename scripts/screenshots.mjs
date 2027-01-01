@@ -26,6 +26,12 @@ await capture(
   true,
 )
 await capture(
+  '/recruit-ready/',
+  `${OUT}/recruit-ready-mobile-390.png`,
+  { width: 390, height: 844 },
+  true,
+)
+await capture(
   '/coaching/',
   `${OUT}/coaching-desktop-1440.png`,
   { width: 1440, height: 900 },

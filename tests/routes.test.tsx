@@ -240,7 +240,7 @@ describe('routes', () => {
     expect(screen.getByRole('heading', { name: 'Important limits' })).toBeInTheDocument()
     expect(
       screen.getByText(
-        'Recruit Ready prepares a swimmer for college recruiting. It does not promise a roster spot or a scholarship.',
+        'Recruit Ready supports training and college readiness. It does not promise a roster spot or a scholarship.',
       ),
     ).toBeInTheDocument()
     expect(
@@ -252,6 +252,26 @@ describe('routes', () => {
       screen.getByText('Recruit Ready is explicitly not a recruiting agency.'),
     ).toBeInTheDocument()
     expect(screen.getByRole('heading', { name: 'Who it is for' })).toBeInTheDocument()
+    expect(
+      screen.getByText(
+        '6-month offer: individualized swim and strength training for college readiness, with general education on how the college process works.',
+      ),
+    ).toBeInTheDocument()
+    expect(
+      screen.getByText('High school swimmers training to meet college-level standards.'),
+    ).toBeInTheDocument()
+    expect(
+      screen.getByText(
+        'Swimmers building race skills, technique, and strength for a college training load.',
+      ),
+    ).toBeInTheDocument()
+    expect(
+      screen.getByText(
+        'Athletes who want general education on how the college process works, including timelines, what to expect, and questions to ask.',
+      ),
+    ).toBeInTheDocument()
+    expect(screen.queryByText(/Hands-on recruiting mentorship/i)).not.toBeInTheDocument()
+    expect(screen.queryByText(/recruiting coach/i)).not.toBeInTheDocument()
     expect(screen.getByRole('heading', { name: '6-month offer' })).toBeInTheDocument()
     expect(screen.getByText('Founding Rate')).toBeInTheDocument()
     expect(screen.getByText('$1,800 upfront')).toBeInTheDocument()
@@ -350,7 +370,7 @@ describe('routes', () => {
     expect(screen.getByText('$300/month')).toBeInTheDocument()
     expect(
       screen.getByText(
-        'Does not include college recruiting mentorship. Recruit Ready covers recruiting mentorship.',
+        'Does not include recruiting services. Recruit Ready focuses on training and college readiness, with general education on how the college process works.',
       ),
     ).toBeInTheDocument()
     expect(
