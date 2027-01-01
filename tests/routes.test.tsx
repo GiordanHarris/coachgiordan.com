@@ -33,7 +33,51 @@ describe('routes', () => {
     ).toBeInTheDocument()
     expect(
       screen.getByText(
-        'Individualized swim coaching, strength & conditioning, and college recruiting mentorship built on smart volume, progressive overload, and Olympic-level training principles.',
+        "After two Olympic Games and years coaching college swimmers, I'm opening a small number of virtual coaching spots through Gold Medal Performance.",
+      ),
+    ).toBeInTheDocument()
+    expect(screen.getAllByRole('link', { name: 'Apply' }).length).toBeGreaterThanOrEqual(2)
+    for (const link of screen.getAllByRole('link', { name: 'Apply' })) {
+      expect(link).toHaveAttribute('href', '/apply/')
+    }
+    expect(screen.getByRole('heading', { name: 'VIRTUAL COACHING' })).toBeInTheDocument()
+    expect(screen.queryByText('Featured Program')).not.toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: "Who it's for" })).toBeInTheDocument()
+    expect(
+      screen.getByText(
+        'College, post-grad, and international swimmers who want more speed and power without piling on more yardage.',
+      ),
+    ).toBeInTheDocument()
+    expect(
+      screen.getByText(
+        'High school swimmers who want to be ready to compete at the next level.',
+      ),
+    ).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'What you get' })).toBeInTheDocument()
+    expect(
+      screen.getAllByText('Swim-specific strength, dryland, mobility, and recovery.')
+        .length,
+    ).toBeGreaterThan(0)
+    expect(
+      screen.getAllByText("Pool sessions built to sit alongside your team's training.")
+        .length,
+    ).toBeGreaterThan(0)
+    expect(
+      screen.getAllByText('Swim and lifting technique video review.').length,
+    ).toBeGreaterThan(0)
+    expect(
+      screen.getAllByText('A plan built around your races, schedule, and goals.')
+        .length,
+    ).toBeGreaterThan(0)
+    expect(screen.getByRole('heading', { name: 'Approach' })).toBeInTheDocument()
+    expect(
+      screen.getByText(
+        'The greatest adaptation with the least wasted volume. Science based, not science bound.',
+      ),
+    ).toBeInTheDocument()
+    expect(
+      screen.getByText(
+        'Spots are limited so every athlete gets real attention. If you are under 18, a parent or guardian joins the intro call.',
       ),
     ).toBeInTheDocument()
     expect(screen.queryByText('Elite coaching. Every level. Built around you.')).not.toBeInTheDocument()
@@ -61,14 +105,13 @@ describe('routes', () => {
     expect(screen.getAllByText('Gold Medal Performance').length).toBeGreaterThan(0)
     expect(
       screen.getAllByText(
-        'Swim faster. Get stronger. Train smarter. Science-based, not science-bound. Proven swim and strength coaching.',
+        'Swim faster. Get stronger. Train smarter. Proven swim and strength coaching.',
       ).length,
     ).toBeGreaterThan(0)
     expect(
-      screen.getByText(
-        'For club, high school, and international athletes aspiring to swim in college.',
-      ),
+      screen.getByText('For high school swimmers preparing for college swimming.'),
     ).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'RECRUIT READY' })).toBeInTheDocument()
     expect(
       screen.getByText(
         'Virtual swim coaching, strength & conditioning, or a combined program.',

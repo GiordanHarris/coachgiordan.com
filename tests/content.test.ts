@@ -189,10 +189,15 @@ describe('content rules', () => {
       'https://coachgiordan.substack.com/subscribe',
     )
     expect(siteConfig.brand.slogan).toBe(
-      'Swim faster. Get stronger. Train smarter. Science-based, not science-bound. Proven swim and strength coaching.',
+      'Swim faster. Get stronger. Train smarter. Proven swim and strength coaching.',
     )
     expect(siteConfig.offerings.recruitReady.description).toBe(
-      'For club, high school, and international athletes aspiring to swim in college.',
+      'For high school swimmers preparing for college swimming.',
+    )
+    expect(siteConfig.hub.featured.title).toBe('VIRTUAL COACHING')
+    expect(siteConfig.hub.featured.href).toBe('/apply/')
+    expect(siteConfig.hub.approach).toBe(
+      'The greatest adaptation with the least wasted volume. Science based, not science bound.',
     )
     expect(siteConfig.products.recruitReady.audience).toBe(
       'For club, high school, and international athletes aspiring to swim in college.',
@@ -226,7 +231,13 @@ describe('content rules', () => {
       'Build skill-based speed, real power, and a smarter path to your next level.',
     )
     expect(siteConfig.brand.supporting).toBe(
-      'Individualized swim coaching, strength & conditioning, and college recruiting mentorship built on smart volume, progressive overload, and Olympic-level training principles.',
+      "After two Olympic Games and years coaching college swimmers, I'm opening a small number of virtual coaching spots through Gold Medal Performance.",
+    )
+    expect(siteConfig.meta.hubTitle).toBe(
+      'Gold Medal Performance | Giordan Harris | Virtual Swim Coaching',
+    )
+    expect(siteConfig.meta.hubDescription).toBe(
+      'Virtual high-performance swim coaching through Gold Medal Performance, led by two-time Olympian Giordan Harris.',
     )
     expect(siteConfig.credentialsStrip).toBe(
       'ASCA Level 3 | ISCA Bronze | NASM | 2025 Sun Conference Coach of the Year',

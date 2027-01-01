@@ -43,14 +43,15 @@ export const siteConfig = {
     founder: 'Founder, Gold Medal Performance',
     promise: 'Build skill-based speed, real power, and a smarter path to your next level.',
     supporting:
-      'Individualized swim coaching, strength & conditioning, and college recruiting mentorship built on smart volume, progressive overload, and Olympic-level training principles.',
+      "After two Olympic Games and years coaching college swimmers, I'm opening a small number of virtual coaching spots through Gold Medal Performance.",
     slogan:
-      'Swim faster. Get stronger. Train smarter. Science-based, not science-bound. Proven swim and strength coaching.',
+      'Swim faster. Get stronger. Train smarter. Proven swim and strength coaching.',
+    applyCta: 'Apply',
   },
   meta: {
-    hubTitle: 'Gold Medal Performance | Giordan Harris | Swim & Strength Coaching',
+    hubTitle: 'Gold Medal Performance | Giordan Harris | Virtual Swim Coaching',
     hubDescription:
-      'Individualized swim coaching and strength & conditioning for swimmers of all levels, led by two-time Olympian Giordan Harris.',
+      'Virtual high-performance swim coaching through Gold Medal Performance, led by two-time Olympian Giordan Harris.',
     recruitReadyTitle: 'Recruit Ready | Gold Medal Performance',
     recruitReadyDescription:
       'Individualized swim and strength coaching for club and high school swimmers preparing for collegiate and higher-level competition.',
@@ -65,7 +66,7 @@ export const siteConfig = {
       'How Gold Medal Performance collects, uses, and protects inquiry and application information.',
     applyTitle: 'Apply | Gold Medal Performance',
     applyDescription:
-      'Submit a Gold Medal Performance intake application for Recruit Ready, 1:1 Coaching, or Video Analysis.',
+      'Submit a Gold Medal Performance intake application for virtual coaching, Video Analysis, or Recruit Ready.',
     notFoundTitle: 'Page not found | Gold Medal Performance',
     notFoundDescription: 'The page you requested could not be found.',
     ogImage: 'https://gmpswim.com/og-image.png',
@@ -104,12 +105,39 @@ export const siteConfig = {
     instagramScg: '@swimcoachgiordan',
     instagramGmp: '@goldmedalperformance',
   },
+  hub: {
+    featured: {
+      badge: 'Virtual Coaching',
+      title: 'VIRTUAL COACHING',
+      description:
+        'A small number of virtual coaching spots through Gold Medal Performance for swimmers who want more speed and power with a plan built around their races, schedule, and goals.',
+      cta: 'Apply',
+      href: '/apply/',
+    },
+    whoForTitle: "Who it's for",
+    whoFor: [
+      'College, post-grad, and international swimmers who want more speed and power without piling on more yardage.',
+      'High school swimmers who want to be ready to compete at the next level.',
+    ],
+    whatYouGetTitle: 'What you get',
+    whatYouGet: [
+      'Swim-specific strength, dryland, mobility, and recovery.',
+      "Pool sessions built to sit alongside your team's training.",
+      'Swim and lifting technique video review.',
+      'A plan built around your races, schedule, and goals.',
+    ],
+    approachTitle: 'Approach',
+    approach:
+      'The greatest adaptation with the least wasted volume. Science based, not science bound.',
+    close:
+      'Spots are limited so every athlete gets real attention. If you are under 18, a parent or guardian joins the intro call.',
+    closeCta: 'Apply',
+  },
   offerings: {
     recruitReady: {
-      badge: 'Featured Program',
       title: 'RECRUIT READY',
       description:
-        'For club, high school, and international athletes aspiring to swim in college.',
+        'For high school swimmers preparing for college swimming.',
       cta: 'Explore Recruit Ready',
       href: '/recruit-ready/',
     },
@@ -285,6 +313,7 @@ export const siteConfig = {
     ],
     ctaLead: 'Ready to explore coaching built around you?',
     ctaOfferings: 'View Offerings',
+    ctaApply: 'Apply',
     ctaRecruitReady: 'Explore Recruit Ready',
     ctaCoaching: 'Explore 1:1 Coaching',
   },
@@ -531,7 +560,7 @@ export const siteConfig = {
   footer: {
     owner: 'Gold Medal Performance',
     slogan:
-      'Swim faster. Get stronger. Train smarter. Science-based, not science-bound. Proven swim and strength coaching.',
+      'Swim faster. Get stronger. Train smarter. Proven swim and strength coaching.',
     copyright: '© 2026 Gold Medal Performance',
     privacyLabel: 'Privacy',
     contactLabel: 'Contact',
@@ -566,7 +595,7 @@ export const siteConfig = {
   apply: {
     title: 'APPLY',
     intro:
-      'Submit this intake form to apply for Recruit Ready, Individualized 1:1 Coaching, or Standalone Video Analysis. Filling this out is free and does not commit you to anything.',
+      'Submit this intake form to apply for virtual coaching through Gold Medal Performance. Individualized 1:1 Coaching, Standalone Video Analysis, and Recruit Ready are available as offers. Filling this out is free and does not commit you to anything.',
     submit: 'Submit Application',
     successTitle: 'Application received',
     successBody:

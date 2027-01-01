@@ -3,7 +3,7 @@ import userEvent from '@testing-library/user-event'
 import { MemoryRouter } from 'react-router-dom'
 import { describe, expect, it, vi } from 'vitest'
 import App from '../src/App'
-import { INTAKE_OFFERS } from '../src/config/intakeOffers'
+import { INTAKE_OFFERS, INTAKE_ROLES } from '../src/config/intakeOffers'
 
 function renderAt(path: string) {
   return render(
@@ -26,6 +26,24 @@ describe('apply intake form', () => {
       screen.queryByLabelText('College Swimming Goal & Target Start Year (optional)'),
     ).not.toBeInTheDocument()
     expect(screen.queryByText('About Me')).not.toBeInTheDocument()
+    const role = screen.getByLabelText('I am a')
+    expect(role).toBeRequired()
+    expect(role).toHaveValue('')
+    for (const option of INTAKE_ROLES) {
+      expect(screen.getByRole('option', { name: option })).toBeInTheDocument()
+    }
+    expect(screen.queryByRole('option', { name: 'Athlete' })).not.toBeInTheDocument()
+    expect(
+      screen.queryByRole('option', { name: 'Parent / Guardian' }),
+    ).not.toBeInTheDocument()
+  })
+
+  it('requires the I am a role before submit', async () => {
+    const user = userEvent.setup()
+    renderAt('/apply/')
+    await user.click(screen.getByRole('button', { name: 'Submit Application' }))
+    expect(screen.getByText('Select who you are.')).toBeInTheDocument()
+    expect(screen.getByLabelText('Offer Selected')).toHaveValue('')
   })
 
   it.each(INTAKE_OFFERS)(
@@ -107,7 +125,10 @@ describe('apply intake form', () => {
     renderAt('/apply/?offer=video-beta')
     await user.type(screen.getByLabelText('Full Name'), 'Alex Swimmer')
     await user.type(screen.getByLabelText('Email'), 'alex@example.com')
-    await user.selectOptions(screen.getByLabelText('Parent or Athlete'), 'Athlete')
+    await user.selectOptions(
+      screen.getByLabelText('I am a'),
+      'Swimmer (high school)',
+    )
     await user.type(screen.getByLabelText('Swimmer Age & Grad Year'), '16 / Class of 2028')
     await user.type(screen.getByLabelText('Primary Goal & Events'), 'Drop time in the 100 fly')
     await user.type(
@@ -124,7 +145,7 @@ describe('apply intake form', () => {
     })
     const payload = JSON.parse(String(options.body)) as Record<string, unknown>
     expect(payload.offer).toBe('Standalone Video Analysis: Founding Beta ($50)')
-    expect(payload.role).toBe('Athlete')
+    expect(payload.role).toBe('Swimmer (high school)')
     expect(payload.under18).toBe(false)
     expect(payload.website).toBe('')
     expect(payload.collegeGoal).toBe('')

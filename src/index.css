@@ -166,6 +166,10 @@ a {
   margin: 0;
 }
 
+.hero-apply {
+  margin: 0.35rem 0 0.1rem;
+}
+
 .not-found {
   min-height: 70vh;
   justify-content: center;
@@ -772,7 +776,8 @@ button.btn {
 
   .case-grid,
   .tier-grid,
-  .limit-strip {
+  .limit-strip,
+  .offer-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
