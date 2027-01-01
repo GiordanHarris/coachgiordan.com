@@ -301,6 +301,18 @@ describe('content rules', () => {
     expect(siteConfig.products.recruitReady.standard.upfront).toBe('$2,400 upfront')
     expect(siteConfig.products.recruitReady.standard.monthly).toBe('$450/month for 6 months')
     expect(siteConfig.products.recruitReady.guardrailsTitle).toBe('Important limits')
+    expect(siteConfig.products.recruitReady.faqs[0]?.question).toBe(
+      'Does Recruit Ready guarantee a college roster spot?',
+    )
+    expect(siteConfig.products.coaching.purpose).toBe(
+      'Personalized virtual coaching tailored to training needs, ability level, and goals, including athletes who are not focused on college swimming.',
+    )
+    expect(siteConfig.products.coaching.whoFor[3]).toBe(
+      'Swimmers whose goals are not centered on college swimming.',
+    )
+    expect(siteConfig.products.coaching.whoNot[0]).toBe(
+      'Athletes whose main goal is preparing for college swimming. Recruit Ready may be a better fit.',
+    )
     expect(JSON.stringify(siteConfig)).not.toContain('/terms')
   })
 

@@ -428,7 +428,7 @@ export const siteConfig = {
       },
       faqs: [
         {
-          question: 'Does Recruit Ready guarantee that I will be recruited?',
+          question: 'Does Recruit Ready guarantee a college roster spot?',
           answer:
             'No. Recruit Ready supports training and college readiness. It does not promise a roster spot or a scholarship.',
         },
@@ -454,15 +454,15 @@ export const siteConfig = {
       audience:
         'For swimmers at varied ability and competitive levels who want individualized swim coaching, strength and conditioning, or both.',
       purpose:
-        'Personalized virtual coaching tailored to training needs, ability level, and goals, including athletes who are not pursuing recruitment.',
+        'Personalized virtual coaching tailored to training needs, ability level, and goals, including athletes who are not focused on college swimming.',
       whoFor: [
         'Swimmers seeking specific improvement in swim training.',
         'Athletes who want swim-specific strength and conditioning.',
         'Athletes who want an integrated pool and weight-room approach.',
-        'Swimmers whose goals are not centered on collegiate recruitment.',
+        'Swimmers whose goals are not centered on college swimming.',
       ],
       whoNot: [
-        'Athletes whose main objective is collegiate preparation and college readiness. Recruit Ready may be a better fit.',
+        'Athletes whose main goal is preparing for college swimming. Recruit Ready may be a better fit.',
       ],
       pricingTitle: 'Published monthly pricing',
       pathways: [

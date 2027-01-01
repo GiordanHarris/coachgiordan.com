@@ -336,6 +336,12 @@ describe('routes', () => {
     expect(screen.getByText('57.82 to 54.03')).toBeInTheDocument()
     expect(screen.getByText('3.79-second drop')).toBeInTheDocument()
     expect(screen.getByRole('heading', { name: 'FAQ' })).toBeInTheDocument()
+    expect(
+      screen.getByText('Does Recruit Ready guarantee a college roster spot?'),
+    ).toBeInTheDocument()
+    expect(
+      screen.queryByText('Does Recruit Ready guarantee that I will be recruited?'),
+    ).not.toBeInTheDocument()
     expect(screen.queryByText('Pricing to be confirmed')).not.toBeInTheDocument()
     expect(screen.queryByText('Performance Coaching')).not.toBeInTheDocument()
     expect(screen.queryByText(/One locked 6-month offer/)).not.toBeInTheDocument()
@@ -362,6 +368,19 @@ describe('routes', () => {
     expect(screen.queryByText(/No testimonials are published in this preview/i)).not.toBeInTheDocument()
     expect(
       screen.getByRole('heading', { name: 'INDIVIDUALIZED 1:1 COACHING' }),
+    ).toBeInTheDocument()
+    expect(
+      screen.getByText(
+        'Personalized virtual coaching tailored to training needs, ability level, and goals, including athletes who are not focused on college swimming.',
+      ),
+    ).toBeInTheDocument()
+    expect(
+      screen.getByText('Swimmers whose goals are not centered on college swimming.'),
+    ).toBeInTheDocument()
+    expect(
+      screen.getByText(
+        'Athletes whose main goal is preparing for college swimming. Recruit Ready may be a better fit.',
+      ),
     ).toBeInTheDocument()
     expect(screen.getByText('Swim Only 1:1')).toBeInTheDocument()
     expect(screen.getByText('Strength & Conditioning Only 1:1')).toBeInTheDocument()
