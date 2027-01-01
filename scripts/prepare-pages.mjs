@@ -41,7 +41,7 @@ const pages = [
     dir: 'apply',
     title: 'Apply | Gold Medal Performance',
     description:
-      'Submit a Gold Medal Performance intake application for Recruit Ready, 1:1 Coaching, or Video Analysis.',
+      'Submit a Gold Medal Performance intake application for virtual coaching, Video Analysis, or Recruit Ready.',
     url: 'https://gmpswim.com/apply/',
   },
 ]

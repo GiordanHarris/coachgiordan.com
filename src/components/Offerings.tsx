@@ -1,14 +1,9 @@
 import { Link } from 'react-router-dom'
-import { formatDeliverable, siteConfig } from '../config/siteConfig'
+import { siteConfig } from '../config/siteConfig'
 import { DisplayText } from './DisplayText'
 
 export function Offerings() {
-  const { offerings, brand, products } = siteConfig
-  const recruitHighlights = [
-    products.recruitReady.purpose,
-    formatDeliverable(products.recruitReady.deliverables[0]),
-    formatDeliverable(products.recruitReady.deliverables[4]),
-  ]
+  const { offerings, hub } = siteConfig
 
   return (
     <div
@@ -17,37 +12,50 @@ export function Offerings() {
       id="panel-offerings"
       aria-labelledby="tab-offerings"
     >
-      <p className="display size-heading tagline" style={{ textAlign: 'center' }}>
-        {brand.slogan}
-      </p>
-
       <article className="card card-featured">
-        <div className="featured-split">
-          <div>
-            <span className="badge">{offerings.recruitReady.badge}</span>
-            <DisplayText
-              as="h2"
-              text={offerings.recruitReady.title}
-              className="size-heading"
-            />
-            <p className="size-body muted featured-copy">
-              {offerings.recruitReady.description}
-            </p>
-          </div>
-          <div className="featured-actions">
-            <Link className="btn btn-primary" to={offerings.recruitReady.href}>
-              {offerings.recruitReady.cta}
-            </Link>
-            <ul className="size-body muted featured-highlights">
-              {recruitHighlights.map((item) => (
-                <li key={item} style={{ marginBottom: '0.4rem' }}>
-                  {item}
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
+        <span className="badge">{hub.featured.badge}</span>
+        <DisplayText
+          as="h2"
+          text={hub.featured.title}
+          className="size-heading"
+        />
+        <p className="size-body muted featured-copy">
+          {hub.featured.description}
+        </p>
+        <Link className="btn btn-primary" to={hub.featured.href}>
+          {hub.featured.cta}
+        </Link>
       </article>
+
+      <div className="split-grid">
+        <section className="card">
+          <h2 className="display size-heading">{hub.whoForTitle}</h2>
+          <ul className="size-body muted" style={{ margin: '0.75rem 0 0', paddingLeft: '1.1rem' }}>
+            {hub.whoFor.map((item) => (
+              <li key={item} style={{ marginBottom: '0.35rem' }}>
+                {item}
+              </li>
+            ))}
+          </ul>
+        </section>
+        <section className="card">
+          <h2 className="display size-heading">{hub.whatYouGetTitle}</h2>
+          <ul className="size-body muted" style={{ margin: '0.75rem 0 0', paddingLeft: '1.1rem' }}>
+            {hub.whatYouGet.map((item) => (
+              <li key={item} style={{ marginBottom: '0.35rem' }}>
+                {item}
+              </li>
+            ))}
+          </ul>
+        </section>
+      </div>
+
+      <section className="card">
+        <h2 className="display size-heading">{hub.approachTitle}</h2>
+        <p className="display size-heading gold-line" style={{ marginTop: '0.85rem' }}>
+          {hub.approach}
+        </p>
+      </section>
 
       <div className="offer-grid">
         <article className="card offer-card">
@@ -84,7 +92,32 @@ export function Offerings() {
             </Link>
           </div>
         </article>
+
+        <article className="card offer-card">
+          <DisplayText
+            as="h2"
+            text={offerings.recruitReady.title}
+            className="size-heading"
+          />
+          <p className="size-body muted" style={{ margin: '0.75rem 0 1rem' }}>
+            {offerings.recruitReady.description}
+          </p>
+          <div className="offer-cta">
+            <Link className="btn btn-secondary" to={offerings.recruitReady.href}>
+              {offerings.recruitReady.cta}
+            </Link>
+          </div>
+        </article>
       </div>
+
+      <section className="card">
+        <p className="size-body">{hub.close}</p>
+        <p style={{ marginTop: '0.9rem' }}>
+          <Link className="btn btn-primary" to={siteConfig.links.application}>
+            {hub.closeCta}
+          </Link>
+        </p>
+      </section>
 
       <section className="card">
         <h2 className="display size-heading">{offerings.resourcesTitle}</h2>

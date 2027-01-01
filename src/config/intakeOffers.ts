@@ -35,6 +35,16 @@ export const INTAKE_OFFERS = [
 export type OfferSlug = (typeof INTAKE_OFFERS)[number]['slug']
 export type OfferLabel = (typeof INTAKE_OFFERS)[number]['label']
 
+export const INTAKE_ROLES = [
+  'Swimmer (college/post-grad)',
+  'Swimmer (high school)',
+  'Swimmer (international)',
+  'Parent',
+  'Coach',
+] as const
+
+export type IntakeRole = (typeof INTAKE_ROLES)[number]
+
 export const RECRUIT_READY_OFFER: OfferLabel = 'Recruit Ready (6-Month Program)'
 
 export const VIDEO_OFFERS: readonly OfferLabel[] = [

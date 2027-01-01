@@ -158,11 +158,14 @@ export function About({ expandAll = false }: AboutProps) {
       <section className="card">
         <p className="size-body">{about.ctaLead}</p>
         <div className="return-row" style={{ marginTop: '0.9rem' }}>
-          <Link className="btn btn-primary" to="/recruit-ready/">
-            {about.ctaRecruitReady}
+          <Link className="btn btn-primary" to={siteConfig.links.application}>
+            {about.ctaApply}
           </Link>
           <Link className="btn btn-secondary" to="/coaching/">
             {about.ctaCoaching}
+          </Link>
+          <Link className="btn btn-secondary" to="/recruit-ready/">
+            {about.ctaRecruitReady}
           </Link>
           <Link className="btn btn-secondary" to="/">
             {about.ctaOfferings}

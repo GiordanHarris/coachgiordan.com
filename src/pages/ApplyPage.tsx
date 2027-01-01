@@ -7,14 +7,16 @@ import { SiteFooter } from '../components/SiteFooter'
 import {
   INTAKE_ENDPOINT,
   INTAKE_OFFERS,
+  INTAKE_ROLES,
   isRecruitReadyOffer,
   isVideoOffer,
   offerLabelFromSlug,
+  type IntakeRole,
   type OfferLabel,
 } from '../config/intakeOffers'
 import { siteConfig } from '../config/siteConfig'
 
-type RoleValue = '' | 'Athlete' | 'Parent / Guardian'
+type RoleValue = '' | IntakeRole
 
 type FormState = {
   offer: OfferLabel | ''
@@ -73,8 +75,8 @@ function validate(form: FormState): FieldErrors {
   } else if (!EMAIL_PATTERN.test(form.email.trim())) {
     errors.email = 'Enter a valid email address.'
   }
-  if (form.role !== 'Athlete' && form.role !== 'Parent / Guardian') {
-    errors.role = 'Select Athlete or Parent / Guardian.'
+  if (!INTAKE_ROLES.includes(form.role as IntakeRole)) {
+    errors.role = 'Select who you are.'
   }
   if (form.under18 && !form.parentContact.trim()) {
     errors.parentContact =
@@ -295,7 +297,7 @@ export function ApplyPage() {
               </div>
 
               <div className="field">
-                <label htmlFor="role">Parent or Athlete</label>
+                <label htmlFor="role">I am a</label>
                 <select
                   id="role"
                   name="role"
@@ -308,8 +310,11 @@ export function ApplyPage() {
                   aria-describedby={errors.role ? 'role-error' : undefined}
                 >
                   <option value="">Select one</option>
-                  <option value="Athlete">Athlete</option>
-                  <option value="Parent / Guardian">Parent / Guardian</option>
+                  {INTAKE_ROLES.map((role) => (
+                    <option key={role} value={role}>
+                      {role}
+                    </option>
+                  ))}
                 </select>
                 {errors.role ? (
                   <p className="field-error" id="role-error">

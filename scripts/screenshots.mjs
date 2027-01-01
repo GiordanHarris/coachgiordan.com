@@ -32,5 +32,11 @@ await capture(
   true,
 )
 await capture('/', `${OUT}/hub-mobile-390.png`, { width: 390, height: 844 }, false)
+await capture(
+  '/apply/',
+  `${OUT}/apply-mobile-390.png`,
+  { width: 390, height: 844 },
+  true,
+)
 
 await browser.close()
